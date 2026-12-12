@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head><script>document.documentElement.className="js"</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physics &amp; Photonics Unit Converter | QTM Lab, FIU</title>
+  <meta name="description" content="Convert wavelength, frequency, wavenumber, photon energy, temperature, microwave power in dBm, magnetic field, pressure, and decibels in the browser.">
+  <link rel="canonical" href="https://krasnokqtm.com/playground-units.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QTM Lab, Florida International University">
+  <meta property="og:title" content="Physics &amp; Photonics Unit Converter | QTM Lab, FIU">
+  <meta property="og:description" content="Convert wavelength, frequency, wavenumber, photon energy, temperature, microwave power in dBm, magnetic field, pressure, and decibels in the browser.">
+  <meta property="og:url" content="https://krasnokqtm.com/playground-units.html">
+  <meta property="og:image" content="https://krasnokqtm.com/assets/img/og-qtm-lab.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
+  <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/playground.css">
+  </head>
+<body class="theme">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="prof-krasnok.html">Prof. Krasnok</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html" aria-current="page">Playground</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="openings.html">Join</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head">
+    <canvas class="hero-field" data-field="interference" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Unit converter</h1>
+      <p>Type a number in any row of a table, and the other rows of that table update at once. Numbers may be written as 1.5e-3 for 1.5&nbsp;&times;&nbsp;10&#8315;&sup3;.</p>
+      <p><a href="playground.html">All programs in the Playground</a></p>
+    </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
+  </section>
+  <section class="section u-sec" aria-label="Converter tables">
+    <div class="wrap">
+      <div class="u-grid" data-units>
+      <section class="u-card" aria-labelledby="t-photon">
+        <h2 id="t-photon">Light and other waves</h2>
+        <details class="fold"><summary>About this table</summary><p>One photon links its wavelength &lambda;, frequency <i>f</i>, and energy <i>E</i> through <i>E</i> = <i>hf</i> = <i>hc</i>/&lambda;. Here <i>h</i> is Planck&rsquo;s constant and <i>c</i> the speed of light. The wavenumber 1/&lambda; counts waves per centimeter. Inside a material of refractive index <i>n</i> the wavelength shrinks to &lambda;/<i>n</i>, while the frequency stays the same. The row for the medium uses the index set below the table.</p></details>
+        <table class="u-table" data-table="photon"><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead><tbody></tbody></table>
+        <p class="u-n"><label for="u-medium-n">Refractive index <i>n</i> of the medium</label> <input id="u-medium-n" type="text" inputmode="decimal" value="1.333"></p>
+      </section>
+      <section class="u-card" aria-labelledby="t-temp">
+        <h2 id="t-temp">Temperature and thermal energy</h2>
+        <details class="fold"><summary>About this table</summary><p>Thermal energy <i>k</i><sub>B</sub><i>T</i>, where <i>k</i><sub>B</sub> is Boltzmann&rsquo;s constant, is the typical energy of motion at temperature <i>T</i>. A qubit at frequency <i>f</i> stays mostly in its lowest energy state when <i>hf</i> is much larger than <i>k</i><sub>B</sub><i>T</i>. For this reason superconducting qubits near 5 GHz are cooled to about 10 mK. The last row gives the wavelength at which a blackbody, an ideal object that absorbs all light, glows brightest at this temperature.</p></details>
+        <table class="u-table" data-table="temp"><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead><tbody></tbody></table>
+      </section>
+      <section class="u-card" aria-labelledby="t-power">
+        <h2 id="t-power">Microwave and optical power</h2>
+        <details class="fold"><summary>About this table</summary><p>Power in decibel-milliwatts (dBm) is 10 log&#8321;&#8320;(<i>P</i>/1 mW), so 0 dBm is 1 mW. Every 10 dB is a factor of ten. The voltage rows assume a sine wave on a microwave cable with the standard impedance (ratio of voltage to current) of 50 &Omega;.</p></details>
+        <table class="u-table" data-table="power"><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead><tbody></tbody></table>
+      </section>
+      <section class="u-card" aria-labelledby="t-field">
+        <h2 id="t-field">Magnetic field and spin precession</h2>
+        <details class="fold"><summary>About this table</summary><p>In a magnetic field <i>B</i>, measured in tesla (T), a spin turns about the field like a tilted top. This motion is called precession. An electron spin precesses at 28.025 GHz per tesla, and a proton spin at 42.577 MHz per tesla. The proton value sets the radio frequency of an MRI scanner: 127.7 MHz at 3 T.</p></details>
+        <table class="u-table" data-table="field"><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead><tbody></tbody></table>
+      </section>
+      <section class="u-card" aria-labelledby="t-pressure">
+        <h2 id="t-pressure">Vacuum and gas pressure</h2>
+        <details class="fold"><summary>About this table</summary><p>Pressures for vacuum chambers and cryostats. Standard atmospheric pressure is 101 325 Pa, or 760 Torr.</p></details>
+        <table class="u-table" data-table="pressure"><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead><tbody></tbody></table>
+      </section>
+      <section class="u-card" aria-labelledby="t-ratio">
+        <h2 id="t-ratio">Decibels and ratios</h2>
+        <details class="fold"><summary>About this table</summary><p>A ratio in decibels is 10 log&#8321;&#8320; of the power ratio, or 20 log&#8321;&#8320; of the amplitude ratio. A loss of 3 dB leaves about half the power. An optical density (OD) of 3 lets through one thousandth of the light.</p></details>
+        <table class="u-table" data-table="ratio"><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th><th scope="col">Unit</th></tr></thead><tbody></tbody></table>
+      </section>
+      </div>
+      <details class="fold"><summary>Constants and sources</summary><p class="u-const">Constants: <i>h</i> = 6.62607015&nbsp;&times;&nbsp;10&#8315;&sup3;&#8308; J&nbsp;s, <i>c</i> = 299&nbsp;792&nbsp;458 m/s, the elementary charge <i>e</i> = 1.602176634&nbsp;&times;&nbsp;10&#8315;&sup1;&#8313; C, and <i>k</i><sub>B</sub> = 1.380649&nbsp;&times;&nbsp;10&#8315;&sup2;&sup3; J/K, all exact in the SI since 2019. The precession rates and the Wien constant are the values recommended by the Committee on Data of the International Science Council (CODATA).</p></details>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
+    </div>
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
+  </div>
+</footer>
+<script src="assets/js/units.js" defer></script>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
+</body>
+</html>

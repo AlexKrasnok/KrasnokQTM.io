@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.className="js"</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quantum control of superconducting qubits | QTM Lab, FIU</title>
@@ -14,16 +14,20 @@
   <meta property="og:image" content="https://krasnokqtm.com/assets/img/og/quantum-link-chip.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
   <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
-<body>
+<body class="theme">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap">
     <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
-    <nav aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="research.html" aria-current="page">Research</a></li>
@@ -31,6 +35,7 @@
         <li><a href="people.html">People</a></li>
         <li><a href="prof-krasnok.html">Prof. Krasnok</a></li>
         <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html">Playground</a></li>
         <li><a href="news.html">News</a></li>
         <li><a href="openings.html">Join</a></li>
       </ul>
@@ -39,57 +44,64 @@
 </header>
 <main id="main">
   <section class="page-head">
+    <canvas class="hero-field" data-field="wavepacket" aria-hidden="true"></canvas>
     <div class="wrap split">
       <div>
       <h1>Quantum control and quantum-hardware diagnostics</h1>
       <p>Papers on pulse design for qubit circuits, selective excitation, quantum nonreciprocity, and hardware diagnostics.</p>
-      <p><a href="publications.html">Full Publications</a></p>
+      <p class="crumb"><a href="research.html">&#8592; All research areas</a> · <a href="publications.html">All publications</a> · <a href="playground-circuit.html">Quantum circuit simulator</a></p>
       </div>
-      <figure><picture><source type="image/avif" srcset="assets/img/renders/quantum-link-chip-800.avif 800w, assets/img/renders/quantum-link-chip-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/renders/quantum-link-chip-800.webp" srcset="assets/img/renders/quantum-link-chip-800.webp 800w, assets/img/renders/quantum-link-chip-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="A superconducting chip with a cross-shaped qubit, a meandering readout resonator, and wire bonds along the edge; a glowing microwave pulse runs along a line connected to the qubit." decoding="async" fetchpriority="high"></picture><figcaption>A superconducting qubit (the cross) with its readout resonator (the meander) and a shaped microwave pulse on its line.</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/illustrations/quantum-link-chip-800.avif 800w, assets/img/illustrations/quantum-link-chip-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/illustrations/quantum-link-chip-800.webp" srcset="assets/img/illustrations/quantum-link-chip-800.webp 800w, assets/img/illustrations/quantum-link-chip-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="A superconducting chip with a cross-shaped qubit, a meandering readout resonator, and wire bonds along the edge; a glowing microwave pulse runs along a line connected to the qubit." decoding="async" fetchpriority="high"></picture><figcaption>Qubit, readout resonator, and shaped pulse.</figcaption></figure>
     </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
   </section>
-  <section class="section fig-band"><div class="wrap"><div class="fig-row"><figure><picture><source type="image/avif" srcset="assets/img/renders/bloch-sphere-800.avif 800w, assets/img/renders/bloch-sphere-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/renders/bloch-sphere-800.webp" srcset="assets/img/renders/bloch-sphere-800.webp 800w, assets/img/renders/bloch-sphere-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1000" alt="A glass sphere with navy axes and rings, labeled |0⟩ at the top, |1⟩ at the bottom, and x and y on the equator; an orange arrow from the center points to the surface, and a trace that turns from blue to orange spirals down from the north pole to the arrow tip." decoding="async" loading="lazy"></picture><figcaption>The Bloch sphere: a control pulse moves the qubit state from the north pole along the colored trace.</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/renders/dilution-refrigerator-800.avif 800w, assets/img/renders/dilution-refrigerator-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/renders/dilution-refrigerator-800.webp" srcset="assets/img/renders/dilution-refrigerator-800.webp 800w, assets/img/renders/dilution-refrigerator-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1000" alt="The gold-plated stages of a dilution refrigerator with coaxial lines, attenuators, and a copper sample box at the bottom." decoding="async" loading="lazy"></picture><figcaption>The cold stages of a dilution refrigerator, where superconducting qubits are measured at about 10 millikelvin.</figcaption></figure></div></div></section>
+  <section class="section fig-band"><div class="wrap"><div class="fig-row"><figure><picture><source type="image/avif" srcset="assets/img/illustrations/bloch-sphere-800.avif 800w, assets/img/illustrations/bloch-sphere-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/illustrations/bloch-sphere-800.webp" srcset="assets/img/illustrations/bloch-sphere-800.webp 800w, assets/img/illustrations/bloch-sphere-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1000" alt="A glass sphere with navy axes and rings, labeled |0⟩ at the top, |1⟩ at the bottom, and x and y on the equator; an orange arrow from the center points to the surface, and a trace that turns from blue to orange spirals down from the north pole to the arrow tip." decoding="async" loading="lazy"></picture><figcaption>A control pulse on the Bloch sphere.</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/illustrations/dilution-refrigerator-800.avif 800w, assets/img/illustrations/dilution-refrigerator-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/illustrations/dilution-refrigerator-800.webp" srcset="assets/img/illustrations/dilution-refrigerator-800.webp 800w, assets/img/illustrations/dilution-refrigerator-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1000" alt="The gold-plated stages of a dilution refrigerator with coaxial lines, attenuators, and a copper sample box at the bottom." decoding="async" loading="lazy"></picture><figcaption>Cold stages of a dilution refrigerator.</figcaption></figure></div></div></section>
 
 
 
-<section aria-labelledby="relevant-publications" class="section legacy">
+<section aria-labelledby="relevant-publications" class="section prose">
 <div class="wrap split">
 <div>
 <div class="sec-head">
 
-<h2 id="relevant-publications">Relevant Publications</h2>
+<h2 id="relevant-publications">Relevant publications</h2>
 <p>More papers on the <a href="publications.html">Publications</a> page and <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
 </div>
-<ol class="papers-legacy">
-<li class="publication-item"><strong>A. Krasnok, “Constant-Amplitude 2π Phase Modulation from Topological Pole-Zero Winding,”</strong><span>Physical Review Letters 137(5), 053801 (2026).</span><span class="doi"><a href="https://doi.org/10.1103/xt46-rfjs" rel="noopener" target="_blank">doi:10.1103/xt46-rfjs</a></span></li>
-<li class="publication-item"><strong>D. Trivedi, L. Niaz, A. Alù, and A. Krasnok, “Selective Excitation of Coupled Resonators via Complex Frequency Driving: Enhanced Efficiency and Crosstalk Suppression,”</strong><span>ACS Photonics 12(11), 5929-5938 (2025).</span><span class="doi"><a href="https://doi.org/10.1021/acsphotonics.5c01244" rel="noopener" target="_blank">doi:10.1021/acsphotonics.5c01244</a></span></li>
-<li class="publication-item"><strong>D. Trivedi, A. Bhowmik, L. Niaz, and A. Krasnok, “Reflection-Zero Waveforms for Selective Loading in Shared-Line Superconducting Qubit Circuits,”</strong><span><i>Advanced Quantum Technologies</i> 9(9), e70441 (2026). Selected for a cover feature.</span><span class="doi"><a href="https://doi.org/10.1002/qute.70441" rel="noopener" target="_blank">doi:10.1002/qute.70441</a></span></li>
-<li class="publication-item"><strong>D. Trivedi, L. Belostotski, A. Madanayake, and A. Krasnok, “Fano-Qubits for Quantum Devices with Enhanced Isolation and Bandwidth,”</strong><span>Applied Physics Letters 122, 264003 (2023).</span><span class="doi"><a href="https://doi.org/10.1063/5.0151047" rel="noopener" target="_blank">doi:10.1063/5.0151047</a></span></li>
-<li class="publication-item"><strong>A. Pandey and A. Krasnok, “Backscattering-Immune Floquet Conversion in Ring Modulators,”</strong><span>Physical Review Applied 23, 024046 (2025).</span><span class="doi"><a href="https://doi.org/10.1103/PhysRevApplied.23.024046" rel="noopener" target="_blank">doi:10.1103/PhysRevApplied.23.024046</a></span></li>
-<li class="publication-item"><strong>N. Nefedkin, M. Cotrufo, A. Krasnok, and A. Alù, “Dark-State Induced Quantum Nonreciprocity,”</strong><span>Advanced Quantum Technologies 5(3), 2100112 (2022).</span><span class="doi"><a href="https://doi.org/10.1002/qute.202100112" rel="noopener" target="_blank">doi:10.1002/qute.202100112</a></span></li>
-<li class="publication-item"><strong>N. Nefedkin, A. Alù, and A. Krasnok, “Quantum Embedded Superstates,”</strong><span>Advanced Quantum Technologies 4(6), 2000121 (2021).</span><span class="doi"><a href="https://doi.org/10.1002/qute.202000121" rel="noopener" target="_blank">doi:10.1002/qute.202000121</a></span></li>
+<ol class="papers">
+<li><span class="t"><a href="https://doi.org/10.1103/xt46-rfjs" rel="noopener" target="_blank">Constant-Amplitude 2π Phase Modulation from Topological Pole-Zero Winding</a></span><span class="a">A. Krasnok</span><span class="v"><i>Physical Review Letters</i> 137(5), 053801 (2026).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1021/acsphotonics.5c01244" rel="noopener" target="_blank">Selective Excitation of Coupled Resonators via Complex Frequency Driving: Enhanced Efficiency and Crosstalk Suppression</a></span><span class="a">D. Trivedi, L. Niaz, A. Alù, and A. Krasnok</span><span class="v"><i>ACS Photonics</i> 12(11), 5929-5938 (2025).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1002/qute.70441" rel="noopener" target="_blank">Reflection-Zero Waveforms for Selective Loading in Shared-Line Superconducting Qubit Circuits</a></span><span class="a">D. Trivedi, A. Bhowmik, L. Niaz, and A. Krasnok</span><span class="v"><i>Advanced Quantum Technologies</i> 9(9), e70441 (2026).</span><span class="v note">Selected for a cover feature</span></li>
+<li><span class="t"><a href="https://doi.org/10.1063/5.0151047" rel="noopener" target="_blank">Fano-Qubits for Quantum Devices with Enhanced Isolation and Bandwidth</a></span><span class="a">D. Trivedi, L. Belostotski, A. Madanayake, and A. Krasnok</span><span class="v"><i>Applied Physics Letters</i> 122, 264003 (2023).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1103/PhysRevApplied.23.024046" rel="noopener" target="_blank">Backscattering-Immune Floquet Conversion in Ring Modulators</a></span><span class="a">A. Pandey and A. Krasnok</span><span class="v"><i>Physical Review Applied</i> 23, 024046 (2025).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1002/qute.202100112" rel="noopener" target="_blank">Dark-State Induced Quantum Nonreciprocity</a></span><span class="a">N. Nefedkin, M. Cotrufo, A. Krasnok, and A. Alù</span><span class="v"><i>Advanced Quantum Technologies</i> 5(3), 2100112 (2022).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1002/qute.202000121" rel="noopener" target="_blank">Quantum Embedded Superstates</a></span><span class="a">N. Nefedkin, A. Alù, and A. Krasnok</span><span class="v"><i>Advanced Quantum Technologies</i> 4(6), 2000121 (2021).</span></li>
 </ol>
 </div>
 <aside class="figure-box">
-<figure><picture><source type="image/avif" srcset="assets/img/renders/qubit-chip-closeup-800.avif 800w, assets/img/renders/qubit-chip-closeup-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/renders/qubit-chip-closeup-800.webp" srcset="assets/img/renders/qubit-chip-closeup-800.webp 800w, assets/img/renders/qubit-chip-closeup-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="One cross-shaped qubit up close, with a glowing pulse on the control line that leads to it and a meandering resonator behind it." decoding="async" loading="lazy"></picture><figcaption>A single qubit up close: a shaped microwave pulse travels along its own control line, and the meandering resonator behind it reads it out.</figcaption></figure>
-<div class="figure-text">
-<h3>Selective excitation and readout</h3>
-<p>The lab studies waveform design for coupled superconducting circuits, crosstalk suppression, and quantum nonreciprocity, connecting circuit models with physical device constraints.</p>
-</div>
+<figure><picture><source type="image/avif" srcset="assets/img/illustrations/qubit-chip-closeup-800.avif 800w, assets/img/illustrations/qubit-chip-closeup-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/illustrations/qubit-chip-closeup-800.webp" srcset="assets/img/illustrations/qubit-chip-closeup-800.webp 800w, assets/img/illustrations/qubit-chip-closeup-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="One cross-shaped qubit up close, with a glowing pulse on the control line that leads to it and a meandering resonator behind it." decoding="async" loading="lazy"></picture><figcaption>Qubit, control line, and readout resonator.</figcaption></figure>
 </aside>
 </div>
 </section>
 
+
+  <section class="section" aria-labelledby="other-areas">
+    <div class="wrap">
+      <h2 id="other-areas">Other research areas</h2>
+      <ul class="jump"><li><a href="research.html">All research areas</a></li><li><a href="research-complex-frequency.html">Complex-frequency electrodynamics</a></li><li><a href="research-circuit-qed.html">Circuit and cavity QED</a></li><li><a href="research-nanophotonics.html">Nanophotonics and metasurfaces</a></li><li><a href="research-quantum-sensing.html">Quantum sensing</a></li><li><a href="research-computational-electromagnetics.html">Computational electromagnetics</a></li></ul>
+    </div>
+  </section>
 </main>
 <footer>
   <div class="wrap">
     <div>
       <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
-      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA and IonQ. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
-      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated November 2026</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
     </div>
-    <img src="assets/img/logos/fiu-wordmark.jpg" alt="Florida International University" width="188" height="48" loading="lazy">
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
   </div>
 </footer>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.className="js"</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Computational electromagnetics | QTM Lab, FIU</title>
@@ -14,16 +14,20 @@
   <meta property="og:image" content="https://krasnokqtm.com/assets/img/og-qtm-lab.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
   <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
-<body>
+<body class="theme">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap">
     <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
-    <nav aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="research.html" aria-current="page">Research</a></li>
@@ -31,6 +35,7 @@
         <li><a href="people.html">People</a></li>
         <li><a href="prof-krasnok.html">Prof. Krasnok</a></li>
         <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html">Playground</a></li>
         <li><a href="news.html">News</a></li>
         <li><a href="openings.html">Join</a></li>
       </ul>
@@ -39,56 +44,63 @@
 </header>
 <main id="main">
   <section class="page-head">
+    <canvas class="hero-field" data-field="wavepacket" aria-hidden="true"></canvas>
     <div class="wrap split">
       <div>
       <h1>Computational electromagnetics and quantum simulation</h1>
       <p>Papers on electromagnetic modeling, circuit models of scattering, simulation, and quantum-computing education.</p>
-      <p><a href="publications.html">Full Publications</a></p>
+      <p class="crumb"><a href="research.html">&#8592; All research areas</a> · <a href="publications.html">All publications</a></p>
       </div>
-      <figure><picture><source type="image/avif" srcset="assets/img/renders/pole-zero-surface-800.avif 800w, assets/img/renders/pole-zero-surface-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/renders/pole-zero-surface-800.webp" srcset="assets/img/renders/pole-zero-surface-800.webp 800w, assets/img/renders/pole-zero-surface-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="Three-dimensional surface over the complex-frequency plane, colored by phase, with a deep funnel on the left, a sharp peak on the right, and a glowing white path that loops once around the funnel." decoding="async" fetchpriority="high"></picture><figcaption>A resonator's response over the complex-frequency plane. Height shows the magnitude and color the phase; the zero is the funnel and the pole is the peak.</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/research/quantum-multipolar-scattering-800.avif 800w, assets/img/research/quantum-multipolar-scattering-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/research/quantum-multipolar-scattering-800.webp" srcset="assets/img/research/quantum-multipolar-scattering-800.webp 800w, assets/img/research/quantum-multipolar-scattering-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1536" alt="Multipolar Mie scattering spectrum, near-field dipole profiles, and angular pattern computed on IonQ and IBM Qiskit Aer." decoding="async" fetchpriority="high"></picture><figcaption>Multipolar Mie scattering computed on quantum hardware.</figcaption></figure>
     </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
   </section>
-  <section class="section fig-band"><div class="wrap"><div class="fig-row"><figure><picture><source type="image/avif" srcset="assets/img/renders/qubit-chip-closeup-800.avif 800w, assets/img/renders/qubit-chip-closeup-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/renders/qubit-chip-closeup-800.webp" srcset="assets/img/renders/qubit-chip-closeup-800.webp 800w, assets/img/renders/qubit-chip-closeup-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1000" alt="One cross-shaped qubit up close, with a glowing pulse on the control line that leads to it and a meandering resonator behind it." decoding="async" loading="lazy"></picture><figcaption>A qubit and its control line; full-wave models of such layouts predict crosstalk between lines.</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/renders/bloch-sphere-800.avif 800w, assets/img/renders/bloch-sphere-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/renders/bloch-sphere-800.webp" srcset="assets/img/renders/bloch-sphere-800.webp 800w, assets/img/renders/bloch-sphere-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1000" alt="A glass sphere with navy axes and rings, labeled |0⟩ at the top, |1⟩ at the bottom, and x and y on the equator; an orange arrow from the center points to the surface, and a trace that turns from blue to orange spirals down from the north pole to the arrow tip." decoding="async" loading="lazy"></picture><figcaption>The Bloch sphere; QuTiP and Qiskit models follow qubit states like this one.</figcaption></figure></div></div></section>
+  <section class="section fig-band"><div class="wrap"><div class="fig-row"><figure><picture><source type="image/avif" srcset="assets/img/research/bic-periodic-table-800.avif 800w, assets/img/research/bic-periodic-table-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/research/bic-periodic-table-800.webp" srcset="assets/img/research/bic-periodic-table-800.webp 800w, assets/img/research/bic-periodic-table-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1250" alt="Periodic table of bound states in the continuum sorted by symmetry index beta and codimension c." decoding="async" loading="lazy"></picture><figcaption>Periodic table of bound states in the continuum.</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/photos/nist-superconducting-chip-800.avif 800w, assets/img/photos/nist-superconducting-chip-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/photos/nist-superconducting-chip-800.webp" srcset="assets/img/photos/nist-superconducting-chip-800.webp 800w, assets/img/photos/nist-superconducting-chip-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1000" alt="Superconducting detector circuit chip fabricated at NIST." decoding="async" loading="lazy"></picture><figcaption>Superconducting detector circuit chip. Photo: <a href="https://commons.wikimedia.org/wiki/File:BICEP_Telescope_Camera_Superconducting_Circuit_Chip_(13586387733).jpg">NIST</a>, public domain.</figcaption></figure></div></div></section>
 
 
 
-<section aria-labelledby="relevant-publications" class="section legacy">
+<section aria-labelledby="relevant-publications" class="section prose">
 <div class="wrap split">
 <div>
 <div class="sec-head">
 
-<h2 id="relevant-publications">Relevant Publications</h2>
+<h2 id="relevant-publications">Relevant publications</h2>
 <p>More papers on the <a href="publications.html">Publications</a> page and <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
 </div>
-<ol class="papers-legacy">
-<li class="publication-item"><strong>D. Trivedi, A. Madanayake, and A. Krasnok, “Anomalies in Light Scattering: A Circuit-Model Approach,”</strong><span>Physical Review Applied 22(3), 034061 (2024).</span><span class="doi"><a href="https://doi.org/10.1103/PhysRevApplied.22.034061" rel="noopener" target="_blank">doi:10.1103/PhysRevApplied.22.034061</a></span></li>
-<li class="publication-item"><strong>D. Trivedi, A. Madanayake, and A. Krasnok, “Circuit Theory for Anomalies in Light Scattering,”</strong><span>IEEE RAPID (2024).</span><span class="doi"><a href="https://doi.org/10.1109/RAPID60772.2024.10647000" rel="noopener" target="_blank">doi:10.1109/RAPID60772.2024.10647000</a></span></li>
-<li class="publication-item"><strong>A. Krasnok, “From False Roots to Phasors: Negative and Complex Numbers in Mathematics, Physics, and Electrical Engineering,”</strong><span>arXiv:2603.21445 (2026).</span><span class="doi"><a href="https://doi.org/10.48550/arXiv.2603.21445" rel="noopener" target="_blank">doi:10.48550/arXiv.2603.21445</a></span></li>
-<li class="publication-item"><strong>A. Krasnok, “Physics paradoxes as stress tests from tea leaves to bell tests,”</strong><span>The European Physical Journal Plus 141(3), 273 (2026).</span><span class="doi"><a href="https://doi.org/10.1140/epjp/s13360-026-07519-6" rel="noopener" target="_blank">doi:10.1140/epjp/s13360-026-07519-6</a></span></li>
-<li class="publication-item"><strong>L. Niaz and A. Krasnok, “Quantum Leap: Observing Antiferromagnetic Transition in a 3D Fermionic Hubbard Model with Ultracold Atoms,”</strong><span>Advanced Photonics 6(6), 060503 (2024).</span><span class="doi"><a href="https://doi.org/10.1117/1.AP.6.6.060503" rel="noopener" target="_blank">doi:10.1117/1.AP.6.6.060503</a></span></li>
-<li class="publication-item"><strong>A. Krasnok, <i>Introduction to Quantum Computing and Sensing for Electrical Engineers: A Hands-On Guide.</i></strong><span>Springer, 2026; hardcover due February 2027.</span><span class="doi"><a href="https://link.springer.com/book/9783032345295" rel="noopener" target="_blank">Springer book page</a></span></li>
+<ol class="papers">
+<li><span class="t"><a href="https://doi.org/10.1103/PhysRevApplied.22.034061" rel="noopener" target="_blank">Anomalies in Light Scattering: A Circuit-Model Approach</a></span><span class="a">D. Trivedi, A. Madanayake, and A. Krasnok</span><span class="v"><i>Physical Review Applied</i> 22(3), 034061 (2024).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1109/RAPID60772.2024.10647000" rel="noopener" target="_blank">Circuit Theory for Anomalies in Light Scattering</a></span><span class="a">D. Trivedi, A. Madanayake, and A. Krasnok</span><span class="v"><i>IEEE RAPID</i> (2024).</span></li>
+<li><span class="t"><a href="https://doi.org/10.48550/arXiv.2603.21445" rel="noopener" target="_blank">From False Roots to Phasors: Negative and Complex Numbers in Mathematics, Physics, and Electrical Engineering</a></span><span class="a">A. Krasnok</span><span class="v">arXiv:2603.21445 (2026).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1140/epjp/s13360-026-07519-6" rel="noopener" target="_blank">Physics paradoxes as stress tests from tea leaves to Bell tests</a></span><span class="a">A. Krasnok</span><span class="v"><i>The European Physical Journal Plus</i> 141(3), 273 (2026).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1117/1.AP.6.6.060503" rel="noopener" target="_blank">Quantum Leap: Observing Antiferromagnetic Transition in a 3D Fermionic Hubbard Model with Ultracold Atoms</a></span><span class="a">L. Niaz and A. Krasnok</span><span class="v"><i>Advanced Photonics</i> 6(6), 060503 (2024).</span></li>
+<li><span class="t"><a href="https://link.springer.com/book/9783032345295" rel="noopener" target="_blank">Introduction to Quantum Computing and Sensing for Electrical Engineers: A Hands-On Guide</a></span><span class="a">A. Krasnok</span><span class="v">Springer, 2026; hardcover due February 2027.</span></li>
 </ol>
 </div>
 <aside class="figure-box">
-<figure><picture><source type="image/avif" srcset="assets/img/research/pole-zero-480.avif 480w, assets/img/research/pole-zero-946.avif 946w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/research/pole-zero-480.webp" srcset="assets/img/research/pole-zero-480.webp 480w, assets/img/research/pole-zero-946.webp 946w" sizes="(max-width: 860px) 100vw, 30rem" width="946" height="704" alt="Color map of a resonator&#x27;s reflection coefficient on the complex-frequency plane, with a pole below the real axis and a zero above it." decoding="async" loading="lazy"></picture><figcaption>Computed reflection of a lossy resonator on the complex-frequency plane. Color shows the phase and the lines show the magnitude; the pole (×) lies below the real axis and the zero (○) above it.</figcaption></figure>
-<div class="figure-text">
-<h3>Models that can be checked</h3>
-<p>Full-wave electromagnetic solvers, reduced circuit models, and quantum simulations are compared with analytical limits and measurements. Shared code and recorded tutorials support reproducibility.</p>
-</div>
+<figure><picture><source type="image/avif" srcset="assets/img/research/pole-zero-480.avif 480w, assets/img/research/pole-zero-946.avif 946w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/research/pole-zero-480.webp" srcset="assets/img/research/pole-zero-480.webp 480w, assets/img/research/pole-zero-946.webp 946w" sizes="(max-width: 860px) 100vw, 30rem" width="946" height="704" alt="Color map of a resonator&#x27;s reflection coefficient on the complex-frequency plane, with a pole below the real axis and a zero above it." decoding="async" loading="lazy"></picture><figcaption>Reflection of a lossy resonator: pole (×) and zero (○).</figcaption></figure>
 </aside>
 </div>
 </section>
 
+
+  <section class="section" aria-labelledby="other-areas">
+    <div class="wrap">
+      <h2 id="other-areas">Other research areas</h2>
+      <ul class="jump"><li><a href="research.html">All research areas</a></li><li><a href="research-complex-frequency.html">Complex-frequency electrodynamics</a></li><li><a href="research-quantum-control.html">Quantum control</a></li><li><a href="research-circuit-qed.html">Circuit and cavity QED</a></li><li><a href="research-nanophotonics.html">Nanophotonics and metasurfaces</a></li><li><a href="research-quantum-sensing.html">Quantum sensing</a></li></ul>
+    </div>
+  </section>
 </main>
 <footer>
   <div class="wrap">
     <div>
       <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
-      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA and IonQ. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
-      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated November 2026</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
     </div>
-    <img src="assets/img/logos/fiu-wordmark.jpg" alt="Florida International University" width="188" height="48" loading="lazy">
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
   </div>
 </footer>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
 </body>
 </html>

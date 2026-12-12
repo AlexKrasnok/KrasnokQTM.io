@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head><script>document.documentElement.className="js"</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playground: programs in the browser | QTM Lab, FIU</title>
+  <meta name="description" content="Interactive physics tools from QTM Lab at FIU: a Mie scattering calculator for nanoparticles, a unit converter, and a quantum circuit simulator.">
+  <link rel="canonical" href="https://krasnokqtm.com/playground.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QTM Lab, Florida International University">
+  <meta property="og:title" content="Playground: programs in the browser | QTM Lab, FIU">
+  <meta property="og:description" content="Interactive physics tools from QTM Lab at FIU: a Mie scattering calculator for nanoparticles, a unit converter, and a quantum circuit simulator.">
+  <meta property="og:url" content="https://krasnokqtm.com/playground.html">
+  <meta property="og:image" content="https://krasnokqtm.com/assets/img/og-qtm-lab.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
+  <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/playground.css">
+  </head>
+<body class="theme">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="prof-krasnok.html">Prof. Krasnok</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html" aria-current="page">Playground</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="openings.html">Join</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head">
+    <canvas class="hero-field" data-field="interference" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Playground</h1>
+      <p>Programs from our research that run in your browser.</p>
+    </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
+  </section>
+  <section class="section" aria-labelledby="progs">
+    <div class="wrap">
+      <h2 id="progs">Programs</h2>
+      <ul class="play-list">
+        <li><a class="play-card" href="playground-mie.html">
+          <canvas class="play-thumb" data-mie-thumb width="560" height="300" aria-hidden="true"></canvas>
+          <span class="play-body"><b>Mie scattering by a sphere</b>
+          <span>Scattering, absorption, and extinction spectra of a spherical nanoparticle, its electric and magnetic multipoles, and the angular pattern of the scattered light. Choose gold, silver, copper, aluminum, silicon, germanium, gallium arsenide, titanium dioxide, silica, or your own refractive index.</span>
+          <span class="play-go">Open the calculator</span></span></a></li>
+        <li><a class="play-card" href="playground-units.html">
+          <span class="play-thumb units-thumb" aria-hidden="true"><span>532 nm</span><span>563.5 THz</span><span>2.331 eV</span><span>18 797 cm&#8315;&sup1;</span></span>
+          <span class="play-body"><b>Unit converter</b>
+          <span>Type a number in any row and every other row updates. The tables cover light (wavelength, frequency, wavenumber, and photon energy), temperature and thermal energy, microwave power in watts and dBm, magnetic field and the matching spin frequency, vacuum pressure, and decibels.</span>
+          <span class="play-go">Open the converter</span></span></a></li>
+        <li><a class="play-card" href="playground-circuit.html">
+          <span class="play-thumb qc-thumb" aria-hidden="true"><svg viewBox="0 0 280 150"><g stroke="#33496a" stroke-width="2"><line x1="40" y1="50" x2="260" y2="50"/><line x1="40" y1="105" x2="260" y2="105"/><line x1="150" y1="50" x2="150" y2="117"/></g><g><text x="16" y="55" font-size="15" fill="#33496a">q&#8320;</text><text x="16" y="110" font-size="15" fill="#33496a">q&#8321;</text><rect x="72" y="32" width="36" height="36" rx="7" fill="#0b4f9c"/><text x="90" y="56" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">H</text><circle cx="150" cy="50" r="6" fill="#0b1f3a"/><circle cx="150" cy="105" r="12" fill="#fff" stroke="#0b1f3a" stroke-width="2"/><line x1="138" y1="105" x2="162" y2="105" stroke="#0b1f3a" stroke-width="2"/><line x1="150" y1="93" x2="150" y2="117" stroke="#0b1f3a" stroke-width="2"/><rect x="200" y="32" width="36" height="36" rx="7" fill="#fff" stroke="#b6862c" stroke-width="2"/><path d="M207 58 a11 11 0 0 1 22 0" fill="none" stroke="#b6862c" stroke-width="2"/><line x1="218" y1="58" x2="226" y2="42" stroke="#b6862c" stroke-width="2"/><rect x="200" y="87" width="36" height="36" rx="7" fill="#fff" stroke="#b6862c" stroke-width="2"/><path d="M207 113 a11 11 0 0 1 22 0" fill="none" stroke="#b6862c" stroke-width="2"/><line x1="218" y1="113" x2="226" y2="97" stroke="#b6862c" stroke-width="2"/></g></svg></span>
+          <span class="play-body"><b>Quantum circuit simulator</b>
+          <span>Drag gates onto up to five qubits. Each qubit appears on its Bloch sphere, and a bar chart shows the probability of each measurement outcome. Step through the circuit, repeat the measurement many times, and switch on noise to see how errors spoil an entangled pair of qubits.</span>
+          <span class="play-go">Open the simulator</span></span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
+    </div>
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
+  </div>
+</footer>
+<script src="assets/js/mie-materials.js" defer></script>
+<script src="assets/js/mie-core.js" defer></script>
+<script src="assets/js/mie-thumb.js" defer></script>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
+</body>
+</html>

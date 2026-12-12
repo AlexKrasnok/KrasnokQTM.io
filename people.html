@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.className="js"</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>People | QTM Lab, Florida International University</title>
@@ -14,16 +14,20 @@
   <meta property="og:image" content="https://krasnokqtm.com/assets/img/og-qtm-lab.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
   <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
-<body>
+<body class="theme">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap">
     <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
-    <nav aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="research.html">Research</a></li>
@@ -31,6 +35,7 @@
         <li><a href="people.html" aria-current="page">People</a></li>
         <li><a href="prof-krasnok.html">Prof. Krasnok</a></li>
         <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html">Playground</a></li>
         <li><a href="news.html">News</a></li>
         <li><a href="openings.html">Join</a></li>
       </ul>
@@ -39,14 +44,17 @@
 </header>
 <main id="main">
   <section class="page-head">
+    <canvas class="hero-field" data-field="wavepacket" aria-hidden="true"></canvas>
     <div class="wrap">
       <h1>People</h1>
-      <p>We study quantum and electromagnetic systems through theory, computation, and experiments. Students and postdocs lead their own projects and papers, with support for their next career step.</p>
+      <p>We study quantum and electromagnetic systems through theory, computation, and experiments.</p>
+      <ul class="jump"><li><a href="#current">Current members</a></li><li><a href="#senior-design">Senior design</a></li><li><a href="#alumni">Alumni</a></li><li><a href="#collab">Collaborators</a></li></ul>
     </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
   </section>
   <section class="section" aria-labelledby="pi">
     <div class="wrap pi">
-      <img src="assets/img/people/alex-krasnok.webp" alt="Aleksandr Krasnok" width="720" height="720">
+      <picture><source type="image/avif" srcset="assets/img/people/alex-krasnok.avif"><img src="assets/img/people/alex-krasnok.webp" alt="Aleksandr Krasnok" width="720" height="720" decoding="async" fetchpriority="high"></picture>
       <div>
         <h2 id="pi">Prof. Aleksandr Krasnok</h2>
         <p>Assistant Professor of Electrical and Computer Engineering at Florida International University and director of the QTM Lab. His research covers complex-frequency electrodynamics, quantum control, photonics, and sensing. He co-founded the FIU Quantum Initiative.</p>
@@ -58,12 +66,13 @@
     <div class="wrap">
       <h2 id="current">Postdoctoral and graduate researchers</h2>
       <ul class="grid-people">
-        <li><img src="assets/img/people/ingrid-torres.webp" alt="Ingrid Torres, Ph.D." width="220" height="220" loading="lazy"><b>Ingrid Torres, Ph.D.</b><span>Postdoctoral Fellow</span><span>FIU, 2023 to present</span><span>Quantum sensing, nanofabrication, cryogenic dielectric resonators, quantum photonics, metasurfaces, and cryogenic wireless sensing.</span><span><a href="https://scholar.google.com/citations?user=uPPXdKgAAAAJ&amp;hl=en">Google Scholar</a></span></li><li><img src="assets/img/people/aditya-bhowmik.webp" alt="Aditya Bhowmik" width="220" height="220" loading="lazy"><b>Aditya Bhowmik</b><span>Graduate Researcher</span><span>FIU, 2025 to present</span><span>Complex-frequency wave physics, microwave and optical interfaces, system modeling, and measurements.</span></li><li><img src="assets/img/people/alim-uddin.webp" alt="Md. Alim Uddin" width="220" height="220" loading="lazy"><b>Md. Alim Uddin</b><span>Graduate Research Assistant</span><span>FIU, May 2026 to present</span><span>Quantum photonics, electromagnetic modeling, metamaterial-enabled sensing, and computational methods.</span></li><li><img src="assets/img/people/nakibul-islam.webp" alt="Md. Nakibul Islam" width="220" height="220" loading="lazy"><b>Md. Nakibul Islam</b><span>Graduate Research Assistant</span><span>FIU, August 2026 to present</span><span>Quantum photonics, electrodynamics, metamaterials, and computational modeling.</span></li>
+        <li><picture><source type="image/avif" srcset="assets/img/people/ingrid-torres.avif"><img src="assets/img/people/ingrid-torres.webp" alt="Ingrid Torres, Ph.D." width="220" height="220" loading="lazy"></picture><b>Ingrid Torres, Ph.D.</b><span>Postdoctoral Fellow</span><span>FIU, 2023 to present</span><span>Quantum sensing, nanofabrication, cryogenic dielectric resonators, quantum photonics, metasurfaces, and cryogenic wireless sensing.</span><span><a href="https://scholar.google.com/citations?user=uPPXdKgAAAAJ&amp;hl=en">Google Scholar</a></span></li><li><picture><source type="image/avif" srcset="assets/img/people/aditya-bhowmik.avif"><img src="assets/img/people/aditya-bhowmik.webp" alt="Aditya Bhowmik" width="220" height="220" loading="lazy"></picture><b>Aditya Bhowmik</b><span>Graduate Researcher</span><span>FIU, 2025 to present</span><span>Complex-frequency wave physics, microwave and optical interfaces, system modeling, and measurements.</span></li><li><picture><source type="image/avif" srcset="assets/img/people/alim-uddin.avif"><img src="assets/img/people/alim-uddin.webp" alt="Md. Alim Uddin" width="220" height="220" loading="lazy"></picture><b>Md. Alim Uddin</b><span>Graduate Research Assistant</span><span>FIU, May 2026 to present</span><span>Quantum photonics, electromagnetic modeling, metamaterial-enabled sensing, and computational methods.</span></li><li><picture><source type="image/avif" srcset="assets/img/people/nakibul-islam.avif"><img src="assets/img/people/nakibul-islam.webp" alt="Md. Nakibul Islam" width="220" height="220" loading="lazy"></picture><b>Md. Nakibul Islam</b><span>Graduate Research Assistant</span><span>FIU, August 2026 to present</span><span>Quantum photonics, electrodynamics, metamaterials, and computational modeling.</span></li>
       </ul>
       <h2>Research collaborators and undergraduate researchers</h2>
       <ul class="grid-people">
         <li><div class="initials" aria-hidden="true">LN</div><b>Laraib Niaz</b><span>Research Collaborator</span><span>2024 to present</span><span>Quantum simulations of correlated phases and complex-frequency control in many-body systems.</span></li><li><div class="initials" aria-hidden="true">NK</div><b>Nafiul Khalid</b><span>Undergraduate Researcher</span><span>Computer Science, FIU Honors College, 2025 to present</span><span>Qiskit and PennyLane programming, quantum machine learning, and learning resources for quantum-computing education.</span></li>
       </ul>
+      <p>Interested in joining the group? See <a href="openings.html">openings and how to apply</a>.</p>
     </div>
   </section>
   <section class="section" id="senior-design" aria-labelledby="teams">
@@ -79,15 +88,15 @@
     <div class="wrap">
       <h2 id="alumni">Alumni</h2>
       <ul class="grid-people">
-        <li><img src="assets/img/people/muhammad-hasan.webp" alt="Muhammad Mahmudul Hasan, Ph.D." width="220" height="220" loading="lazy"><b>Muhammad Mahmudul Hasan, Ph.D.</b><span>Nokia, since August 2026</span><span>Postdoctoral Research Associate, FIU, 2025 to 2026</span><span>Quantum sensors, THz photonics, diamond TeraFETs, and mid-IR and THz devices.</span></li><li><img src="assets/img/people/deepanshu-trivedi.webp" alt="Deepanshu Trivedi, Ph.D." width="220" height="220" loading="lazy"><b>Deepanshu Trivedi, Ph.D.</b><span>Design Engineer, imec USA Florida, Superconducting Electronics team</span><span>Ph.D., FIU, December 2025</span><span>Co-supervised with Prof. Arjuna Madanayake; complex-frequency control, circuit and cavity QED, Fano-qubits, and scattering anomalies.</span></li><li><div class="initials" aria-hidden="true">AH</div><b>Asif Hassan, Ph.D.</b><span>Antenna Engineer in industry</span><span>Former FIU postdoctoral fellow</span><span>Antenna design, microwave photonics, RF prototyping, and measurements.</span></li><li><div class="initials" aria-hidden="true">IK</div><b>Md. Ibrahim Khalil</b><span>Graduate Researcher, FIU, 2025 to January 2026</span><span>Silicon microring resonators, electromagnetic solver cross-validation, temporal coupled-mode modeling, and free-carrier effects in silicon photonics.</span></li><li><img src="assets/img/people/quesnay-lundy.webp" alt="Quesnay Lundy" width="220" height="220" loading="lazy"><b>Quesnay Lundy</b><span>University of Florida; founder and CEO of EcoPulse Foundation</span><span>Undergraduate research intern, 2023 to 2024</span><span>Wireless power transfer, coil measurements, and CST electromagnetic simulations.</span></li><li><img src="assets/img/people/william-segura-alvarez.webp" alt="William Segura Alvarez" width="220" height="220" loading="lazy"><b>William Segura Alvarez</b><span>Army research laboratories</span></li>
+        <li><picture><source type="image/avif" srcset="assets/img/people/muhammad-hasan.avif"><img src="assets/img/people/muhammad-hasan.webp" alt="Muhammad Mahmudul Hasan, Ph.D." width="220" height="220" loading="lazy"></picture><b>Muhammad Mahmudul Hasan, Ph.D.</b><span>Nokia, since August 2026</span><span>Postdoctoral Research Associate, FIU, 2025 to 2026</span><span>Quantum sensors, THz photonics, diamond TeraFETs, and mid-IR and THz devices.</span></li><li><picture><source type="image/avif" srcset="assets/img/people/deepanshu-trivedi.avif"><img src="assets/img/people/deepanshu-trivedi.webp" alt="Deepanshu Trivedi, Ph.D." width="220" height="220" loading="lazy"></picture><b>Deepanshu Trivedi, Ph.D.</b><span>Design Engineer, imec USA Florida, Superconducting Electronics team</span><span>Ph.D., FIU, December 2025</span><span>Co-supervised with Prof. Arjuna Madanayake; complex-frequency control, circuit and cavity QED, Fano-qubits, and scattering anomalies.</span></li><li><div class="initials" aria-hidden="true">AH</div><b>Asif Hassan, Ph.D.</b><span>Antenna Engineer in industry</span><span>Former FIU postdoctoral fellow</span><span>Antenna design, microwave photonics, RF prototyping, and measurements.</span></li><li><div class="initials" aria-hidden="true">IK</div><b>Md. Ibrahim Khalil</b><span>Graduate Researcher, FIU, 2025 to January 2026</span><span>Silicon microring resonators, electromagnetic solver cross-validation, temporal coupled-mode modeling, and free-carrier effects in silicon photonics.</span></li><li><picture><source type="image/avif" srcset="assets/img/people/quesnay-lundy.avif"><img src="assets/img/people/quesnay-lundy.webp" alt="Quesnay Lundy" width="220" height="220" loading="lazy"></picture><b>Quesnay Lundy</b><span>University of Florida; founder and CEO of EcoPulse Foundation</span><span>Undergraduate research intern, 2023 to 2024</span><span>Wireless power transfer, coil measurements, and electromagnetic simulations in CST Studio Suite.</span></li><li><picture><source type="image/avif" srcset="assets/img/people/william-segura-alvarez.avif"><img src="assets/img/people/william-segura-alvarez.webp" alt="William Segura Alvarez" width="220" height="220" loading="lazy"></picture><b>William Segura Alvarez</b><span>Army research laboratories</span></li>
       </ul>
     </div>
   </section>
   <section class="section" aria-labelledby="collab">
     <div class="wrap">
       <h2 id="collab">Collaborating groups</h2>
-      <p class="people-note">Joint projects combine our circuit and electromagnetic models with superconducting-resonator, optical, and plasma experiments.</p>
-      <ul class="collab-list"><li>Arjuna Madanayake, FIU</li><li>Andrea Alù, City University of New York</li><li>Sergey Kutsaev, RadiaBeam</li><li>Andrew Cleland, University of Chicago</li><li>Michael Kelly, Argonne National Laboratory</li><li>D. M. Broun, Simon Fraser University, Canada</li><li>Leonid Belostotski, University of Calgary, Canada</li><li>The Sokoloff, Pascal, and Callegari team, LAPLACE, Toulouse (CNRS), France</li></ul>
+      
+      <ul class="collab-list"><li>Arjuna Madanayake, FIU</li><li>Andrea Alù, City University of New York</li><li>Sergey Kutsaev, RadiaBeam</li><li>Andrew Cleland, University of Chicago</li><li>Michael Kelly, Argonne National Laboratory</li><li>D. M. Broun, Simon Fraser University, Canada</li><li>Leonid Belostotski, University of Calgary, Canada</li><li>The Sokoloff, Pascal, and Callegari team, LAPLACE plasma laboratory of the French National Centre for Scientific Research (CNRS), Toulouse, France</li></ul>
     </div>
   </section>
 </main>
@@ -95,11 +104,13 @@
   <div class="wrap">
     <div>
       <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
-      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA and IonQ. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
-      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated November 2026</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
     </div>
-    <img src="assets/img/logos/fiu-wordmark.jpg" alt="Florida International University" width="188" height="48" loading="lazy">
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
   </div>
 </footer>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
 </body>
 </html>

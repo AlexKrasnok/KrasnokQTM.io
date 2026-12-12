@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.className="js"</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quantum sensing and cryogenic sensing | QTM Lab, FIU</title>
@@ -14,16 +14,20 @@
   <meta property="og:image" content="https://krasnokqtm.com/assets/img/og/nv-sensor-cryostat.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
   <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
-<body>
+<body class="theme">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap">
     <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
-    <nav aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="research.html" aria-current="page">Research</a></li>
@@ -31,6 +35,7 @@
         <li><a href="people.html">People</a></li>
         <li><a href="prof-krasnok.html">Prof. Krasnok</a></li>
         <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html">Playground</a></li>
         <li><a href="news.html">News</a></li>
         <li><a href="openings.html">Join</a></li>
       </ul>
@@ -39,59 +44,66 @@
 </header>
 <main id="main">
   <section class="page-head">
+    <canvas class="hero-field" data-field="wavepacket" aria-hidden="true"></canvas>
     <div class="wrap split">
       <div>
       <h1>Quantum sensing, cryogenic sensing, and applied metrology</h1>
-      <p>Papers and articles on cryogenic sensing, MRI metasurfaces, sensing with embedded eigenstates, and diamond magnetometry.</p>
-      <p><a href="publications.html">Full Publications</a></p>
+      <p>Papers and articles on cryogenic sensing, MRI metasurfaces, sensing with bound states in the continuum, and diamond magnetometry.</p>
+      <p class="crumb"><a href="research.html">&#8592; All research areas</a> · <a href="publications.html">All publications</a> · <a href="playground-units.html">Physics unit converter</a></p>
       </div>
-      <figure><picture><source type="image/avif" srcset="assets/img/renders/nv-sensor-cryostat-800.avif 800w, assets/img/renders/nv-sensor-cryostat-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/renders/nv-sensor-cryostat-800.webp" srcset="assets/img/renders/nv-sensor-cryostat-800.webp 800w, assets/img/renders/nv-sensor-cryostat-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="A small diamond plate glowing red on a white mount on a round copper plate; a green laser beam comes down onto the diamond, and a wire loop on a thin rod sits next to the mount." decoding="async" fetchpriority="high"></picture><figcaption>A diamond sensor on the cold plate of a cryostat. A green laser excites nitrogen-vacancy (NV) centers, defects in diamond whose red glow changes with the magnetic field; the wire loop drives their spins with microwaves.</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/illustrations/nv-sensor-cryostat-800.avif 800w, assets/img/illustrations/nv-sensor-cryostat-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/illustrations/nv-sensor-cryostat-800.webp" srcset="assets/img/illustrations/nv-sensor-cryostat-800.webp 800w, assets/img/illustrations/nv-sensor-cryostat-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="A small diamond plate glowing red on a white mount on a round copper plate; a green laser beam comes down onto the diamond, and a wire loop on a thin rod sits next to the mount." decoding="async" fetchpriority="high"></picture><figcaption>Diamond NV sensor on a cryostat cold plate.</figcaption></figure>
     </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
   </section>
   <section class="section fig-band" aria-labelledby="qs-covers"><div class="wrap"><h2 id="qs-covers">On journal covers</h2><div class="cover-row"><figure><picture><source type="image/avif" srcset="assets/img/covers/cv-2022-acs-photonics-boundary-induced-eigenstate-400.avif 400w, assets/img/covers/cv-2022-acs-photonics-boundary-induced-eigenstate-800.avif 800w" sizes="(max-width: 560px) 45vw, 11rem"><img src="assets/img/covers/cv-2022-acs-photonics-boundary-induced-eigenstate-400.webp" srcset="assets/img/covers/cv-2022-acs-photonics-boundary-induced-eigenstate-400.webp 400w, assets/img/covers/cv-2022-acs-photonics-boundary-induced-eigenstate-800.webp 800w" sizes="(max-width: 560px) 45vw, 11rem" width="800" height="1053" alt="Front cover of ACS Photonics, 2022: Boundary-Induced Embedded Eigenstate in a Single Resonator for Advanced Sensing" decoding="async" loading="lazy"></picture><figcaption>Front cover, <i>ACS Photonics</i>, 2022</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/covers/cv-2018-advanced-optical-materials-biosensing-400.avif 400w, assets/img/covers/cv-2018-advanced-optical-materials-biosensing-800.avif 800w" sizes="(max-width: 560px) 45vw, 11rem"><img src="assets/img/covers/cv-2018-advanced-optical-materials-biosensing-400.webp" srcset="assets/img/covers/cv-2018-advanced-optical-materials-biosensing-400.webp 400w, assets/img/covers/cv-2018-advanced-optical-materials-biosensing-800.webp 800w" sizes="(max-width: 560px) 45vw, 11rem" width="800" height="1053" alt="Front cover of Advanced Optical Materials, 2018: Spectroscopy and Biosensing with Optically Resonant Dielectric Nanostructures" decoding="async" loading="lazy"></picture><figcaption>Front cover, <i>Advanced Optical Materials</i>, 2018</figcaption></figure></div><p class="more-link"><a href="publications.html#covers">All journal covers</a></p></div></section>
 
 
 
-<section aria-labelledby="relevant-publications" class="section legacy">
+<section aria-labelledby="relevant-publications" class="section prose">
 <div class="wrap split">
 <div>
 <div class="sec-head">
 
-<h2 id="relevant-publications">Relevant Publications</h2>
+<h2 id="relevant-publications">Relevant publications</h2>
 <p>More papers on the <a href="publications.html">Publications</a> page and <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
 </div>
-<ol class="papers-legacy">
-<li class="publication-item"><strong>M. M. Hasan, I. Torres, and A. Krasnok, “Quantum Magnetometers for Infrastructure Inspection and Monitoring,”</strong><span>Measurement 290, 122735 (2026).</span><span class="doi"><a href="https://doi.org/10.1016/j.measurement.2026.122735" rel="noopener" target="_blank">doi:10.1016/j.measurement.2026.122735</a></span></li>
-<li class="publication-item"><strong>A. Krasnok, “Quantum sensors use atoms, electrons and light as ultra-steady rulers, detecting faint motion, magnetism and gravity for navigation, medicine and science,”</strong><span>The Conversation (2026).</span><span class="doi"><a href="https://theconversation.com/quantum-sensors-use-atoms-electrons-and-light-as-ultra-steady-rulers-detecting-faint-motion-magnetism-and-gravity-for-navigation-medicine-and-science-273756" rel="noopener" target="_blank">The Conversation</a></span></li>
-<li class="publication-item"><strong>I. Torres, R. Rodriguez, R. W. Laird, A. R. Laird, and A. Krasnok, “Twist-Tuned Bilayer Metasurface for 3 T MRI,”</strong><span>Journal of Physics D: Applied Physics, under consideration. arXiv:2603.22639 (2026).</span><span class="doi"><a href="https://doi.org/10.48550/arXiv.2603.22639" rel="noopener" target="_blank">doi:10.48550/arXiv.2603.22639</a></span></li>
-<li class="publication-item"><strong>I. Torres and A. Krasnok, “A cryogenic dielectric antenna for wireless sensing and interfacing outside the 10 K environment,”</strong><span>Cryogenics 155, 104286 (2026).</span><span class="doi"><a href="https://doi.org/10.1016/j.cryogenics.2026.104286" rel="noopener" target="_blank">doi:10.1016/j.cryogenics.2026.104286</a></span></li>
-<li class="publication-item"><strong>R. E. Jacobsen, A. Krasnok, S. Arslanagic, A. V. Lavrinenko, and A. Alù, “Boundary-Induced Embedded Eigenstate in a Single Resonator for Advanced Sensing,”</strong><span>ACS Photonics 9(6), 1936-1943 (2022).</span><span class="doi"><a href="https://doi.org/10.1021/acsphotonics.1c01840" rel="noopener" target="_blank">doi:10.1021/acsphotonics.1c01840</a></span></li>
-<li class="publication-item"><strong>A. Krasnok, M. Caldarola, N. Bonod, and A. Alù, “Spectroscopy and Biosensing with Optically Resonant Dielectric Nanostructures,”</strong><span>Advanced Optical Materials 6(5), 1701094 (2018).</span><span class="doi"><a href="https://doi.org/10.1002/adom.201701094" rel="noopener" target="_blank">doi:10.1002/adom.201701094</a></span></li>
-<li class="publication-item"><strong>A. E. Krasnok et al., “Enhanced Emission Extraction and Selective Excitation of NV Centers with All-Dielectric Nanoantennas,”</strong><span>Laser &amp; Photonics Reviews 9(4), 385-391 (2015).</span><span class="doi"><a href="https://doi.org/10.1002/lpor.201400453" rel="noopener" target="_blank">doi:10.1002/lpor.201400453</a></span></li>
-<li class="publication-item"><strong>A. P. Slobozhanyuk, A. N. Poddubny, A. Krasnok, and P. A. Belov, “Magnetic Purcell Factor in Wire Metamaterials,”</strong><span>Applied Physics Letters 104(16), 161105 (2014).</span><span class="doi"><a href="https://doi.org/10.1063/1.4872163" rel="noopener" target="_blank">doi:10.1063/1.4872163</a></span></li>
+<ol class="papers">
+<li><span class="t"><a href="https://doi.org/10.1016/j.measurement.2026.122735" rel="noopener" target="_blank">Quantum Magnetometers for Infrastructure Inspection and Monitoring</a></span><span class="a">M. M. Hasan, I. Torres, and A. Krasnok</span><span class="v"><i>Measurement</i> 290, 122735 (2026).</span></li>
+<li><span class="t"><a href="https://theconversation.com/quantum-sensors-use-atoms-electrons-and-light-as-ultra-steady-rulers-detecting-faint-motion-magnetism-and-gravity-for-navigation-medicine-and-science-273756" rel="noopener" target="_blank">Quantum sensors use atoms, electrons and light as ultra-steady rulers, detecting faint motion, magnetism and gravity for navigation, medicine and science</a></span><span class="a">A. Krasnok</span><span class="v"><i>The Conversation</i> (2026).</span></li>
+<li><span class="t"><a href="https://doi.org/10.48550/arXiv.2603.22639" rel="noopener" target="_blank">Twist-Tuned Bilayer Metasurface for 3 T MRI</a></span><span class="a">I. Torres, R. Rodriguez, R. W. Laird, A. R. Laird, and A. Krasnok</span><span class="v"><i>Journal of Physics D: Applied Physics</i>, under consideration. arXiv:2603.22639 (2026).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1016/j.cryogenics.2026.104286" rel="noopener" target="_blank">A cryogenic dielectric antenna for wireless sensing and interfacing outside the 10 K environment</a></span><span class="a">I. Torres and A. Krasnok</span><span class="v"><i>Cryogenics</i> 155, 104286 (2026).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1021/acsphotonics.1c01840" rel="noopener" target="_blank">Boundary-Induced Embedded Eigenstate in a Single Resonator for Advanced Sensing</a></span><span class="a">R. E. Jacobsen, A. Krasnok, S. Arslanagic, A. V. Lavrinenko, and A. Alù</span><span class="v"><i>ACS Photonics</i> 9(6), 1936-1943 (2022).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1002/adom.201701094" rel="noopener" target="_blank">Spectroscopy and Biosensing with Optically Resonant Dielectric Nanostructures</a></span><span class="a">A. Krasnok, M. Caldarola, N. Bonod, and A. Alù</span><span class="v"><i>Advanced Optical Materials</i> 6(5), 1701094 (2018).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1002/lpor.201400453" rel="noopener" target="_blank">Enhanced Emission Extraction and Selective Excitation of NV Centers with All-Dielectric Nanoantennas</a></span><span class="a">A. E. Krasnok et al.</span><span class="v"><i>Laser &amp; Photonics Reviews</i> 9(4), 385-391 (2015).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1063/1.4872163" rel="noopener" target="_blank">Magnetic Purcell Factor in Wire Metamaterials</a></span><span class="a">A. P. Slobozhanyuk, A. N. Poddubny, A. Krasnok, and P. A. Belov</span><span class="v"><i>Applied Physics Letters</i> 104(16), 161105 (2014).</span></li>
 </ol>
 </div>
 <aside class="figure-box">
-<figure><picture><source type="image/avif" srcset="assets/img/renders/mri-metasurface-800.avif 800w, assets/img/renders/mri-metasurface-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/renders/mri-metasurface-800.webp" srcset="assets/img/renders/mri-metasurface-800.webp 800w, assets/img/renders/mri-metasurface-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="Two clear sheets with parallel copper strips, the upper sheet rotated by a small angle, under a water-filled bottle." decoding="async" loading="lazy"></picture><figcaption>A twisted bilayer metasurface for 3 T MRI under a water phantom; the twist angle between the copper-strip layers tunes it.</figcaption></figure>
-<img alt="Illustration of a gold nanoprism on a two-dimensional crystal lattice, with excitons drawn as glowing blue spheres." src="assets/img/research/quantum-materials.webp" width="900" height="598" loading="lazy" decoding="async">
-<div class="figure-text">
-<h3>From field sensitivity to measurement</h3>
-<p>Research combines quantum magnetometry, cryogenic dielectric resonators, and MRI metasurfaces with electromagnetic modeling and practical measurement requirements.</p>
-</div>
+<figure><picture><source type="image/avif" srcset="assets/img/illustrations/mri-metasurface-800.avif 800w, assets/img/illustrations/mri-metasurface-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/illustrations/mri-metasurface-800.webp" srcset="assets/img/illustrations/mri-metasurface-800.webp 800w, assets/img/illustrations/mri-metasurface-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="Two clear sheets with parallel copper strips, the upper sheet rotated by a small angle, under a water-filled bottle." decoding="async" loading="lazy"></picture><figcaption>Twisted bilayer metasurface for 3 T MRI.</figcaption></figure>
+<figure><picture><source type="image/avif" srcset="assets/img/photos/modern-3t-mri-800.avif 800w, assets/img/photos/modern-3t-mri-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/photos/modern-3t-mri-800.webp" srcset="assets/img/photos/modern-3t-mri-800.webp 800w, assets/img/photos/modern-3t-mri-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="A clinical 3 T magnetic resonance imaging scanner." decoding="async" loading="lazy"></picture><figcaption>Clinical 3 T MRI scanner. Photo: <a href="https://commons.wikimedia.org/wiki/File:Modern_3T_MRI.JPG">KasugaHuang</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>, via Wikimedia Commons.</figcaption></figure>
 </aside>
 </div>
 </section>
 
+
+  <section class="section" aria-labelledby="other-areas">
+    <div class="wrap">
+      <h2 id="other-areas">Other research areas</h2>
+      <ul class="jump"><li><a href="research.html">All research areas</a></li><li><a href="research-complex-frequency.html">Complex-frequency electrodynamics</a></li><li><a href="research-quantum-control.html">Quantum control</a></li><li><a href="research-circuit-qed.html">Circuit and cavity QED</a></li><li><a href="research-nanophotonics.html">Nanophotonics and metasurfaces</a></li><li><a href="research-computational-electromagnetics.html">Computational electromagnetics</a></li></ul>
+    </div>
+  </section>
 </main>
 <footer>
   <div class="wrap">
     <div>
       <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
-      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA and IonQ. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
-      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated November 2026</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
     </div>
-    <img src="assets/img/logos/fiu-wordmark.jpg" alt="Florida International University" width="188" height="48" loading="lazy">
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
   </div>
 </footer>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.className="js"</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aleksandr Krasnok, FIU Electrical and Computer Engineering</title>
@@ -14,17 +14,21 @@
   <meta property="og:image" content="https://krasnokqtm.com/assets/img/og-qtm-lab.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
   <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "ProfilePage", "mainEntity": {"@type": "Person", "@id": "https://krasnokqtm.com/prof-krasnok.html#person", "name": "Aleksandr Krasnok", "alternateName": ["Alex Krasnok", "Alexander Krasnok"], "jobTitle": "Assistant Professor of Electrical and Computer Engineering", "worksFor": {"@type": "CollegeOrUniversity", "name": "Florida International University", "url": "https://www.fiu.edu/"}, "affiliation": {"@id": "https://krasnokqtm.com/#lab"}, "url": "https://krasnokqtm.com/prof-krasnok.html", "image": "https://krasnokqtm.com/assets/img/people/alex-krasnok.webp", "knowsAbout": ["quantum computing", "quantum sensing", "photonics", "metamaterials", "complex-frequency excitations", "superconducting quantum hardware", "electromagnetics"], "sameAs": ["https://scholar.google.com/citations?user=VoBBVAYAAAAJ", "https://orcid.org/0000-0001-7419-781X", "https://www.linkedin.com/in/alexkrasnok/", "https://cec.fiu.edu/about/directory/profiles/aleksandr-krasnok.html", "https://theconversation.com/profiles/alex-krasnok-1446842"]}}]}</script>
 </head>
-<body>
+<body class="theme">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap">
     <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
-    <nav aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="research.html">Research</a></li>
@@ -32,6 +36,7 @@
         <li><a href="people.html">People</a></li>
         <li><a href="prof-krasnok.html" aria-current="page">Prof. Krasnok</a></li>
         <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html">Playground</a></li>
         <li><a href="news.html">News</a></li>
         <li><a href="openings.html">Join</a></li>
       </ul>
@@ -40,15 +45,17 @@
 </header>
 <main id="main">
   <section class="page-head">
+    <canvas class="hero-field" data-field="wavepacket" aria-hidden="true"></canvas>
     <div class="wrap">
       <h1>Prof. Aleksandr “Alex” Krasnok</h1>
       <p>Assistant Professor of Electrical and Computer Engineering at Florida International University (FIU) and Director of the Quantum Technologies and Metamaterials Lab (QTM Lab).</p>
       <p><a href="assets/docs/alex-krasnok-resume.pdf">Resume · 2-page PDF</a></p>
     </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
   </section>
-  <section class="section legacy" aria-labelledby="profile">
+  <section class="section prose" aria-labelledby="profile">
     <div class="wrap split">
-      <article class="box"><div class="person-photo is-photo"><img alt="Portrait of Prof. Aleksandr Krasnok" src="assets/img/people/alex-krasnok.webp" width="720" height="720" decoding="async"></div><div>
+      <article class="box"><div class="person-photo is-photo"><picture><source type="image/avif" srcset="assets/img/people/alex-krasnok.avif"><img alt="Portrait of Prof. Aleksandr Krasnok" src="assets/img/people/alex-krasnok.webp" width="720" height="720" decoding="async" fetchpriority="high"></picture></div><div>
         <h2 id="profile">Research and leadership</h2>
         <p>Alex Krasnok studies complex-frequency electrodynamics and nanophotonics and applies them to quantum control, sensing, and the diagnostics of quantum hardware. He tests analytical models and computer simulations against experiments on resonant systems at optical and microwave frequencies and at cryogenic temperatures.</p>
         <p>He joined FIU in August 2021 after appointments at CUNY, UT Austin, and ITMO University. His papers include work in <i>Science</i>, <i>Nature</i>, and <i>Physical Review Letters</i>.</p>
@@ -63,31 +70,31 @@
       </ul></aside>
     </div>
   </section>
-  <section class="section legacy" aria-label="Citation metrics">
+  <section class="section prose" aria-label="Citation metrics">
     <div class="wrap stat-row">
       <div class="stat-item"><strong>200+</strong><span>scholarly works</span></div>
-      <div class="stat-item"><strong>15,222</strong><span>citations</span></div>
+      <div class="stat-item"><strong>15,618</strong><span>citations</span></div>
       <div class="stat-item"><strong>61</strong><span>h-index</span></div>
       <div class="stat-item"><strong>113</strong><span>i10-index</span></div>
     </div>
-    <div class="wrap"><p>Google Scholar, September 25, 2026.</p></div>
+    <div class="wrap"><p>Google Scholar, December 11, 2026.</p></div>
   </section>
-  <section class="section legacy" aria-labelledby="research-profile">
+  <section class="section prose" aria-labelledby="research-profile">
     <div class="wrap"><h2 id="research-profile">Research areas</h2>
       <div class="cols three">
         <article class="box"><h3>Complex-frequency electrodynamics</h3><p>Pole–zero engineering, non-Hermitian scattering, waveform design, and virtual absorption.</p></article>
         <article class="box"><h3>Quantum technologies</h3><p>Quantum control, circuit and cavity QED, superconducting cavities, and qubit diagnostics.</p></article>
-        <article class="box"><h3>Metamaterials and sensing</h3><p>Metasurfaces, Mie resonators, diamond magnetometry, and MRI metasurfaces.</p></article>
+        <article class="box"><h3>Metamaterials and sensing</h3><p>Metasurfaces, Mie resonators, magnetic-field sensing with diamond, and MRI metasurfaces.</p></article>
       </div>
     </div>
   </section>
   <section class="section fig-band" aria-labelledby="covers-book"><div class="wrap"><h2 id="covers-book">Recent covers and book</h2><div class="cover-row"><figure><picture><source type="image/avif" srcset="assets/img/covers/cv-2026-acs-photonics-chirped-pulses-400.avif 400w, assets/img/covers/cv-2026-acs-photonics-chirped-pulses-800.avif 800w" sizes="(max-width: 560px) 45vw, 11rem"><img src="assets/img/covers/cv-2026-acs-photonics-chirped-pulses-400.webp" srcset="assets/img/covers/cv-2026-acs-photonics-chirped-pulses-400.webp 400w, assets/img/covers/cv-2026-acs-photonics-chirped-pulses-800.webp 800w" sizes="(max-width: 560px) 45vw, 11rem" width="800" height="1053" alt="Front cover of ACS Photonics, 2026: Complex-Frequency Chirped Pulses for Trajectory-Resolved Scattering" decoding="async" loading="lazy"></picture><figcaption>Front cover, <i>ACS Photonics</i>, 2026</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/covers/cv-2025-apl-quantum-gain-loss-400.avif 400w, assets/img/covers/cv-2025-apl-quantum-gain-loss-800.avif 800w" sizes="(max-width: 560px) 45vw, 11rem"><img src="assets/img/covers/cv-2025-apl-quantum-gain-loss-400.webp" srcset="assets/img/covers/cv-2025-apl-quantum-gain-loss-400.webp 400w, assets/img/covers/cv-2025-apl-quantum-gain-loss-800.webp 800w" sizes="(max-width: 560px) 45vw, 11rem" width="800" height="1053" alt="Front cover of APL Quantum, 2025: Gain-Loss Coupled Systems" decoding="async" loading="lazy"></picture><figcaption>Front cover, <i>APL Quantum</i>, 2025</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/covers/cv-2022-acs-photonics-boundary-induced-eigenstate-400.avif 400w, assets/img/covers/cv-2022-acs-photonics-boundary-induced-eigenstate-800.avif 800w" sizes="(max-width: 560px) 45vw, 11rem"><img src="assets/img/covers/cv-2022-acs-photonics-boundary-induced-eigenstate-400.webp" srcset="assets/img/covers/cv-2022-acs-photonics-boundary-induced-eigenstate-400.webp 400w, assets/img/covers/cv-2022-acs-photonics-boundary-induced-eigenstate-800.webp 800w" sizes="(max-width: 560px) 45vw, 11rem" width="800" height="1053" alt="Front cover of ACS Photonics, 2022: Boundary-Induced Embedded Eigenstate in a Single Resonator for Advanced Sensing" decoding="async" loading="lazy"></picture><figcaption>Front cover, <i>ACS Photonics</i>, 2022</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/book/krasnok-quantum-computing-and-sensing-400.avif 400w, assets/img/book/krasnok-quantum-computing-and-sensing-800.avif 800w" sizes="(max-width: 560px) 45vw, 11rem"><img src="assets/img/book/krasnok-quantum-computing-and-sensing-400.webp" srcset="assets/img/book/krasnok-quantum-computing-and-sensing-400.webp 400w, assets/img/book/krasnok-quantum-computing-and-sensing-800.webp 800w" sizes="(max-width: 560px) 45vw, 11rem" width="800" height="1138" alt="Cover of the book Introduction to Quantum Computing and Sensing for Electrical Engineers: A Hands-On Guide, by Aleksandr Krasnok, Springer." decoding="async" loading="lazy"></picture><figcaption><i>Introduction to Quantum Computing and Sensing for Electrical Engineers</i> (Springer)</figcaption></figure></div><p class="more-link"><a href="publications.html#covers">All journal covers</a></p></div></section>
 
-  <section class="section legacy" aria-labelledby="appointments">
+  <section class="section prose" aria-labelledby="appointments">
     <div class="wrap"><h2 id="appointments">Appointments and education</h2>
       <div class="cols">
         <article class="box"><p class="meta">August 2021–present</p><h3>Florida International University</h3><p class="role">Assistant Professor; Director, QTM Lab</p><p>Built the QTM Lab with a $500,000 start-up package; 45+ journal papers since 2021, including <i>Science</i> and <i>Physical Review Letters</i>. Created FIU’s quantum-computing courses and co-founded the FIU Quantum Initiative.</p></article>
-        <article class="box"><p class="meta">July 2018–July 2021</p><h3>CUNY Advanced Science Research Center</h3><p class="role">Research Assistant Professor; Founding Director, Photonics Core Facility</p><p>Built the shared photonics facility from the ground up: about eight optical tables and 100+ academic and industry users by 2021. 30+ journal papers, including the 2020 <i>Nature</i> study on photonic twistronics, one of <a href="https://asrc.gc.cuny.edu/headlines/2020/12/physics-world-names-asrc-led-teams-application-of-twistronics-to-light-propagation-top-10-research-breakthrough/"><i>Physics World</i>’s Top 10 Breakthroughs</a>.</p></article>
+        <article class="box"><p class="meta">July 2018–July 2021</p><h3>CUNY Advanced Science Research Center</h3><p class="role">Research Assistant Professor; Founding Director, Photonics Core Facility</p><p>Built the shared photonics facility from the ground up: about eight optical tables and 100+ academic and industry users by 2021. 30+ journal papers, including the 2020 <i>Nature</i> study on photonic twistronics, one of <a href="https://asrc.gc.cuny.edu/headlines/2020/12/physics-world-names-asrc-led-teams-application-of-twistronics-to-light-propagation-top-10-research-breakthrough/"><i>Physics World</i>’s Top 10 Breakthroughs</a>. Photonic twistronics controls light with twisted layers of thin crystals.</p></article>
         <article class="box"><p class="meta">November 2016–July 2018</p><h3>The University of Texas at Austin</h3><p class="role">Postdoctoral Researcher and Research Scientist in Andrea Alù’s group</p><p>20+ journal papers, including <i>Nature Reviews Materials</i>, <i>Advanced Materials</i>, and <i>Physical Review Letters</i>, on coherent absorption, quantum-dot control, exciton–plasmon coupling, and wireless power transfer.</p></article>
         <article class="box"><p class="meta">June 2013–November 2016</p><h3>ITMO University</h3><p class="role">Senior Research Fellow</p><p>Led an all-dielectric nanophotonics team of about two postdocs and five students; 20+ journal papers, including <i>Nano Letters</i> and <i>Advanced Materials</i>, on nonlinear, active, and quantum dielectric nanoantennas.</p></article>
         <article class="box"><p class="meta">2008–2013</p><h3>Education</h3><p>Ph.D. in Photonics and Quantum Optics, ITMO University, 2013. M.S. (2010) and B.S. (2008) in Quantum Optics, Far Eastern Federal University.</p></article>
@@ -95,7 +102,7 @@
       </div>
     </div>
   </section>
-  <section class="section legacy" aria-labelledby="honors">
+  <section class="section prose" aria-labelledby="honors">
     <div class="wrap split">
       <div><h2 id="honors">Honors</h2><ul>
         <li>ASEMFL Rising Star in Engineering, Academy of Science, Engineering and Medicine of Florida, 2026</li>
@@ -112,10 +119,11 @@
       </ul></div>
       <aside class="box"><h3 id="research-support">Current research support</h3><ul>
         <li>DOE and Brookhaven National Laboratory, El-Pho project: FIU subcontract PI; $600,000 ceiling, 2026–2029 with annual options</li>
-        <li>AFOSR, complex-frequency plasma research: PI; $50,000, June–November 2026</li>
+        
         <li>NSF I-Corps, Meta-MRI: PI; $50,000, July 2024–December 2026</li>
         <li>IonQ: cloud access for teaching and research</li>
-      </ul><h3>Recent support</h3><ul>
+        <li>IBM Quantum Credits: 360 minutes (6 hours) on IBM quantum processors, in kind, for solving Maxwell’s equations for coupled nanoparticles, from November 2026</li>
+      </ul><h3>Recent support</h3><ul><li>AFOSR, complex-frequency plasma research: PI; $50,000, June–November 2026</li>
         <li>NVIDIA: 32,000 A100 GPU-hours for CFQ-Control, January–June 2026</li>
         <li>ONR, nanoscale coatings: Co-I; $546,273 total award, 2023–2025</li>
         <li>DOE SBIR with RadiaBeam: Co-PI and FIU lead; $63,000 to FIU, 2022–2023</li>
@@ -124,32 +132,32 @@
       </ul></aside>
     </div>
   </section>
-  <section class="section legacy" aria-labelledby="teaching-service">
+  <section class="section prose" aria-labelledby="teaching-service">
     <div class="wrap"><h2 id="teaching-service">Teaching, mentoring, and service</h2>
       <div class="cols three">
         <article class="box"><h3>Teaching</h3><p>Created FIU’s undergraduate and graduate quantum-computing courses, EEE 4423 and EEE 6429, with Qiskit, Python, and a free <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">lecture course on GitHub</a>. Author of <a href="https://link.springer.com/book/9783032345295"><i>Introduction to Quantum Computing and Sensing for Electrical Engineers</i></a> (Springer, 2026).</p></article>
         <article class="box"><h3>Mentoring</h3><p>Supervised three postdocs, co-supervised one Ph.D. to completion, and mentored 11 undergraduate and Senior Design students at FIU. Recent alumni joined imec USA Florida and Nokia. <a href="people.html">People</a></p></article>
-        <article class="box"><h3>Service</h3><p>Associate Editor of <i>Photonics Research</i>; editorial boards of <i>Advanced Photonics Nexus</i> and <i>Reviews on Advanced Materials Science</i>. Guest editing, peer and funding review, and IEEE RAPID session organization.</p></article>
+        <article class="box"><h3>Service</h3><p>Associate Editor of <i>Photonics Research</i>; editorial boards of <i>Advanced Photonics Nexus</i> and <i>Reviews on Advanced Materials Science</i>. Guest editing, peer and funding review, and organizing sessions at the IEEE Research and Applications of Photonics in Defense (RAPID) conference.</p></article>
       </div>
     </div>
   </section>
-  <section class="section fig-band"><div class="wrap"><div class="fig-row"><figure><picture><source type="image/avif" srcset="assets/img/news/2026-washington-quantum-discussions-800.avif 800w, assets/img/news/2026-washington-quantum-discussions-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/news/2026-washington-quantum-discussions-800.webp" srcset="assets/img/news/2026-washington-quantum-discussions-800.webp 800w, assets/img/news/2026-washington-quantum-discussions-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1200" alt="Five men in suits stand in a meeting room in front of a U.S. flag." decoding="async" loading="lazy"></picture><figcaption>Meetings in Washington, D.C., on quantum science and technology in Florida, October 2026.</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/news/2026-washington-doe-800.avif 800w, assets/img/news/2026-washington-doe-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/news/2026-washington-doe-800.webp" srcset="assets/img/news/2026-washington-doe-800.webp 800w, assets/img/news/2026-washington-doe-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1200" alt="Two men next to the seal of the U.S. Department of Energy in a lobby." decoding="async" loading="lazy"></picture><figcaption>At the U.S. Department of Energy, October 2026.</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/renders/bloch-sphere-800.avif 800w, assets/img/renders/bloch-sphere-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/renders/bloch-sphere-800.webp" srcset="assets/img/renders/bloch-sphere-800.webp 800w, assets/img/renders/bloch-sphere-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1000" alt="A glass sphere with navy axes and rings, labeled |0⟩ at the top, |1⟩ at the bottom, and x and y on the equator; an orange arrow from the center points to the surface, and a trace that turns from blue to orange spirals down from the north pole to the arrow tip." decoding="async" loading="lazy"></picture><figcaption>The Bloch sphere, from the quantum-computing courses at FIU.</figcaption></figure></div></div></section>
+  <section class="section fig-band"><div class="wrap"><div class="fig-row"><figure><picture><source type="image/avif" srcset="assets/img/news/2026-washington-quantum-discussions-800.avif 800w, assets/img/news/2026-washington-quantum-discussions-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/news/2026-washington-quantum-discussions-800.webp" srcset="assets/img/news/2026-washington-quantum-discussions-800.webp 800w, assets/img/news/2026-washington-quantum-discussions-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1200" alt="Five men in suits stand in a meeting room in front of a U.S. flag." decoding="async" loading="lazy"></picture><figcaption>Washington, D.C., October 2026.</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/news/2026-washington-doe-800.avif 800w, assets/img/news/2026-washington-doe-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/news/2026-washington-doe-800.webp" srcset="assets/img/news/2026-washington-doe-800.webp 800w, assets/img/news/2026-washington-doe-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1200" alt="Two men next to the seal of the U.S. Department of Energy in a lobby." decoding="async" loading="lazy"></picture><figcaption>At the U.S. Department of Energy, October 2026.</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/illustrations/bloch-sphere-800.avif 800w, assets/img/illustrations/bloch-sphere-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/illustrations/bloch-sphere-800.webp" srcset="assets/img/illustrations/bloch-sphere-800.webp 800w, assets/img/illustrations/bloch-sphere-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1000" alt="A glass sphere with navy axes and rings, labeled |0⟩ at the top, |1⟩ at the bottom, and x and y on the equator; an orange arrow from the center points to the surface, and a trace that turns from blue to orange spirals down from the north pole to the arrow tip." decoding="async" loading="lazy"></picture><figcaption>The Bloch sphere, from the quantum-computing courses at FIU.</figcaption></figure></div></div></section>
 
-  <section class="section legacy" aria-labelledby="lectures">
+  <section class="section prose" aria-labelledby="lectures">
     <div class="wrap"><h2 id="lectures">Recent invited talks</h2>
       <ol class="dated">
-        <li><time datetime="2026-09-24">September 24, 2026</time><span>Missouri State University, PAMS Seminar: “Quantum Computing through the Lens of Physics”</span></li>
+        <li><time datetime="2026-09-24">September 24, 2026</time><span>Missouri State University, seminar of the Department of Physics, Astronomy, and Materials Science: “Quantum Computing through the Lens of Physics”</span></li>
         <li><time datetime="2026-03-19">March 19, 2026</time><span>NewFoS Community College Workshop Series: “Complex-Frequency Wave Phenomena: From Light and Microwaves to Acoustics and Elastic Waves”</span></li>
         <li><time datetime="2026-02-20">February 20, 2026</time><span>imec USA Florida: “Cryogenic Quantum Systems Engineering: From mK Qubits to Practical RF/Photonics Control”</span></li>
         <li><time datetime="2026-02-19">February 19, 2026</time><span>FIU Dean’s Leadership Council: “Quantum-Enabled Resilience: Infrastructure Health Sensing and Quantum-Assisted Optimization from Models to Prototypes and Testing”</span></li>
         <li><time datetime="2025-12-02">December 2, 2025</time><span>University of North Texas: “Engineering Complex-Frequency Excitations: From Virtual Gain in Photonics to Selective Qubit Control”</span></li>
         <li><time datetime="2025-08-18">August 18, 2025</time><span>Florida Alliance for Quantum Technology, University of South Florida: “Quantum Sensing for Infrastructure Resilience: Testing at FIU’s Wall of Wind”</span></li>
         <li><time datetime="2022-12-12">December 12, 2022</time><span>Polytechnique Montréal: “Quantum Nonreciprocity with Nonlinearity and Weyl Semimetals” (<a href="https://www.youtube.com/watch?v=_iRLHwklRkc">video</a>)</span></li>
-        <li><time datetime="2022-03-18">March 18, 2022</time><span>FIU KFSCIS seminar: “Scattering Anomalies: Recent Breakthroughs and Quantum Applications” (<a href="https://www.youtube.com/watch?v=939TmqB8p0Y">video</a>)</span></li>
+        <li><time datetime="2022-03-18">March 18, 2022</time><span>Seminar of the FIU Knight Foundation School of Computing and Information Sciences: “Scattering Anomalies: Recent Breakthroughs and Quantum Applications” (<a href="https://www.youtube.com/watch?v=939TmqB8p0Y">video</a>)</span></li>
       </ol>
     </div>
   </section>
-  <section class="section legacy" aria-labelledby="selected-links">
+  <section class="section prose" aria-labelledby="selected-links">
     <div class="wrap"><h2 id="selected-links">Profiles</h2><div class="link-row">
       <a href="https://scholar.google.com/citations?hl=en&amp;user=VoBBVAYAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar</a>
       <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a>
@@ -167,11 +175,13 @@
   <div class="wrap">
     <div>
       <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
-      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA and IonQ. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
-      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated November 2026</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
     </div>
-    <img src="assets/img/logos/fiu-wordmark.jpg" alt="Florida International University" width="188" height="48" loading="lazy">
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
   </div>
 </footer>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
 </body>
 </html>

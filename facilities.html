@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.className="js"</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Facilities and equipment | QTM Lab, FIU</title>
@@ -14,16 +14,20 @@
   <meta property="og:image" content="https://krasnokqtm.com/assets/img/og-qtm-lab.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
   <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
-<body>
+<body class="theme">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap">
     <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
-    <nav aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="research.html">Research</a></li>
@@ -31,6 +35,7 @@
         <li><a href="people.html">People</a></li>
         <li><a href="prof-krasnok.html">Prof. Krasnok</a></li>
         <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html">Playground</a></li>
         <li><a href="news.html">News</a></li>
         <li><a href="openings.html">Join</a></li>
       </ul>
@@ -39,24 +44,26 @@
 </header>
 <main id="main">
   <section class="page-head">
+    <canvas class="hero-field" data-field="lattice" aria-hidden="true"></canvas>
     <div class="wrap">
       <h1>Facilities and equipment</h1>
-      <p>Optical, microwave, and cryogenic measurements at FIU, combined with simulation and experiments at partner laboratories.</p>
+      <p>Optical, microwave, and cryogenic measurements in Lab EC 1654 (AMERI) at FIU, combined with simulation and experiments at partner laboratories.</p>
     </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
   </section>
-  <section class="section legacy" aria-labelledby="capabilities">
+  <section class="section prose" aria-labelledby="capabilities">
     <div class="wrap"><h2 id="capabilities">What we measure and model</h2>
       <div class="cols three">
-        <article class="box"><h3>Optics and photonics</h3><p>Lasers and broadband sources from the ultraviolet to the mid-infrared, fiber and polarization optics, detectors, spectrometers, and Raman and optical microscopy.</p></article>
-        <article class="box"><h3>Microwave and RF</h3><p>S-parameter measurements from 50 MHz to 20 GHz, oscilloscopes, waveform generators, and lock-in detection for resonators, antennas, and metamaterials.</p></article>
-        <article class="box"><h3>Cryogenics</h3><p>A Montana Instruments CryoAdvance cryostat with a magneto-optic module for low-temperature optical and sensing experiments.</p></article>
-        <article class="box"><h3>Electromagnetic simulation</h3><p>Frequency- and time-domain full-wave solvers, reduced models, and GPU and HPC parameter sweeps.</p></article>
-        <article class="box"><h3>Quantum computing</h3><p>Qiskit, QuTiP, Python, and Jupyter for teaching and modeling, IonQ cloud access, and 32,000 NVIDIA A100 GPU-hours in January–June 2026. FIU’s own <a href="quantum-fiu.html">IonQ quantum computer</a> is expected in late 2027.</p></article>
-        <article class="box"><h3>Partners</h3><p>FIU shared facilities and external partners support fabrication, characterization, and computing. Work with RadiaBeam, the University of Chicago, Argonne, Simon Fraser University, and LAPLACE in Toulouse connects our models with superconducting-resonator and plasma experiments.</p></article>
+        <article class="box"><h3>Optics and photonics</h3><p>Lasers and broadband sources from the ultraviolet to the mid-infrared, fiber and polarization optics, detectors, spectrometers, optical microscopes, and Raman microscopy.</p></article>
+        <article class="box"><h3>Microwave and RF</h3><p>S-parameters from 50 MHz to 20 GHz, oscilloscopes, waveform generators, and lock-in detection for resonators, antennas, and metamaterials.</p></article>
+        <article class="box"><h3>Cryogenics</h3><p>A Montana Instruments CryoAdvance cryostat with a magneto-optic module for optical and sensing experiments at a few kelvin.</p></article>
+        <article class="box"><h3>Electromagnetic simulation</h3><p>Full-wave solvers, simplified models, and parameter sweeps on GPUs and high-performance computing clusters.</p></article>
+        <article class="box"><h3>Quantum computing</h3><p>Qiskit, QuTiP, Python, and Jupyter for teaching and modeling, IonQ cloud access, 360 minutes on IBM Quantum processors, and 32,000 NVIDIA A100 GPU-hours in January–June 2026. FIU’s own <a href="quantum-fiu.html">IonQ quantum computer</a> is expected in late 2027.</p></article>
+        <article class="box"><h3>Partners</h3><p>FIU shared facilities and external partners support device fabrication, measurements of device properties, and computing. Work with RadiaBeam, the University of Chicago, Argonne, Simon Fraser University, and the LAPLACE plasma laboratory in Toulouse connects our models with superconducting-resonator and plasma experiments.</p></article>
       </div>
     </div>
   </section>
-<section aria-labelledby="facility-images" class="section legacy">
+<section aria-labelledby="facility-images" class="section prose">
 <div class="wrap">
 <div class="sec-head">
 
@@ -64,51 +71,51 @@
 </div>
 <div class="equipment-gallery">
 <article class="figure-box">
-<img alt="Montana Instruments CryoAdvance with magneto-optic module" decoding="async" loading="lazy" src="assets/img/equipment/montana-cryoadvance-magneto-optic.webp" width="325" height="325">
+<picture><source type="image/avif" srcset="assets/img/equipment/montana-cryoadvance-magneto-optic.avif"><img alt="Montana Instruments CryoAdvance with magneto-optic module" decoding="async" loading="lazy" src="assets/img/equipment/montana-cryoadvance-magneto-optic.webp" width="325" height="325"></picture>
 <div class="figure-text"><h3>Montana Instruments CryoAdvance</h3><p>Cryogenic platform with magneto-optic module for low-temperature optical and sensing experiments.</p></div>
 </article>
 <article class="figure-box">
-<img alt="Nikon Eclipse Ti2-E microscope" decoding="async" loading="lazy" src="assets/img/equipment/nikon-eclipse-ti2e.webp" width="800" height="600">
+<picture><source type="image/avif" srcset="assets/img/equipment/nikon-eclipse-ti2e.avif"><img alt="Nikon Eclipse Ti2-E microscope" decoding="async" loading="lazy" src="assets/img/equipment/nikon-eclipse-ti2e.webp" width="800" height="600"></picture>
 <div class="figure-text"><h3>Nikon Eclipse Ti2-E Microscope</h3><p>Inverted research microscope for optical inspection and imaging.</p></div>
 </article>
 <article class="figure-box">
-<img alt="Renishaw inVia Raman microscope" decoding="async" loading="lazy" src="assets/img/equipment/renishaw-invia-raman.webp" width="960" height="576">
+<picture><source type="image/avif" srcset="assets/img/equipment/renishaw-invia-raman.avif"><img alt="Renishaw inVia Raman microscope" decoding="async" loading="lazy" src="assets/img/equipment/renishaw-invia-raman.webp" width="1200" height="720"></picture>
 <div class="figure-text"><h3>Renishaw inVia Raman Microscope</h3><p>Raman spectroscopy and microscopy for materials, nanophotonics, and sensing studies.</p></div>
 </article>
 <article class="figure-box">
-<img alt="8720ES S-parameter network analyzer" decoding="async" loading="lazy" src="assets/img/equipment/8720es-network-analyzer.webp" width="600" height="345">
+<picture><source type="image/avif" srcset="assets/img/equipment/8720es-network-analyzer.avif"><img alt="8720ES S-parameter network analyzer" decoding="async" loading="lazy" src="assets/img/equipment/8720es-network-analyzer.webp" width="600" height="345"></picture>
 <div class="figure-text"><h3>8720ES Network Analyzer</h3><p>S-parameter measurements from 50 MHz to 20 GHz for RF, microwave, and resonator characterization.</p></div>
 </article>
 <article class="figure-box">
-<img alt="Siglent SDS1202X-E digital oscilloscope" decoding="async" loading="lazy" src="assets/img/equipment/siglent-sds1202xe-oscilloscope.webp" width="960" height="513">
+<picture><source type="image/avif" srcset="assets/img/equipment/siglent-sds1202xe-oscilloscope.avif"><img alt="Siglent SDS1202X-E digital oscilloscope" decoding="async" loading="lazy" src="assets/img/equipment/siglent-sds1202xe-oscilloscope.webp" width="1200" height="641"></picture>
 <div class="figure-text"><h3>Siglent SDS1202X-E Oscilloscope</h3><p>200 MHz two-channel digital oscilloscope.</p></div>
 </article>
 <article class="figure-box">
-<img alt="SDG1032X arbitrary waveform and function generator" decoding="async" loading="lazy" src="assets/img/equipment/sdg1032x-function-generator.webp" width="960" height="438">
+<picture><source type="image/avif" srcset="assets/img/equipment/sdg1032x-function-generator.avif"><img alt="SDG1032X arbitrary waveform and function generator" decoding="async" loading="lazy" src="assets/img/equipment/sdg1032x-function-generator.webp" width="1200" height="548"></picture>
 <div class="figure-text"><h3>SDG1032X Function Generator</h3><p>Arbitrary waveforms for pulse, modulation, and control experiments.</p></div>
 </article>
 <article class="figure-box">
-<img alt="Signal Recovery 7270 DSP lock-in amplifier" decoding="async" loading="lazy" src="assets/img/equipment/signal-recovery-7270-lock-in.webp" width="800" height="455">
+<picture><source type="image/avif" srcset="assets/img/equipment/signal-recovery-7270-lock-in.avif"><img alt="Signal Recovery 7270 DSP lock-in amplifier" decoding="async" loading="lazy" src="assets/img/equipment/signal-recovery-7270-lock-in.webp" width="800" height="455"></picture>
 <div class="figure-text"><h3>Signal Recovery 7270 Lock-in Amplifier</h3><p>Digital lock-in amplifier for measuring weak signals.</p></div>
 </article>
 <article class="figure-box">
-<img alt="Genesis laser system" decoding="async" loading="lazy" src="assets/img/equipment/genesis-laser.webp" width="290" height="174">
+<picture><source type="image/avif" srcset="assets/img/equipment/genesis-laser.avif"><img alt="Genesis laser system" decoding="async" loading="lazy" src="assets/img/equipment/genesis-laser.webp" width="290" height="174"></picture>
 <div class="figure-text"><h3>Genesis MX532 Laser System</h3><p>Water-cooled single-frequency 532 nm laser.</p></div>
 </article>
 <article class="figure-box">
-<img alt="Safeaire fume hood" decoding="async" loading="lazy" src="assets/img/equipment/safeaire-fume-hood.webp" width="530" height="640">
+<picture><source type="image/avif" srcset="assets/img/equipment/safeaire-fume-hood.avif"><img alt="Safeaire fume hood" decoding="async" loading="lazy" src="assets/img/equipment/safeaire-fume-hood.webp" width="828" height="999"></picture>
 <div class="figure-text"><h3>Safeaire Fume Hood</h3><p>Fume hood for sample preparation.</p></div>
 </article>
 </div>
 </div>
 </section>
-  <section class="section legacy" aria-labelledby="equipment-inventory">
+  <section class="section prose" aria-labelledby="equipment-inventory">
     <div class="wrap"><h2 id="equipment-inventory">Equipment list</h2>
       <div class="equipment-grid">
-        <article class="box"><h3>Optics</h3><p>Irises, fiber patch cables (320–2200 nm), fiber collimators (532 to 980 nm), variable beamsplitters, Rochon prisms, achromatic lens kits, Glan-Thompson and Glan-Taylor polarizers, and apochromatic microscope objectives.</p></article>
+        <article class="box"><h3>Optics</h3><p>Irises, fiber patch cables (320–2200 nm), fiber collimators (532–980 nm), variable beamsplitters, Rochon prisms, achromatic lens kits, Glan-Thompson and Glan-Taylor polarizers, and apochromatic microscope objectives.</p></article>
         <article class="box"><h3>Light sources and lasers</h3><p>Broadband sources covering 240–3800 nm, a 520 nm nanosecond pulsed laser diode, HeNe lasers, a Genesis MX532 single-frequency laser, and laser-safety equipment.</p></article>
         <article class="box"><h3>Detection and spectroscopy</h3><p>Photodiode power sensors, an integrating sphere, a power and energy console, avalanche photodetectors, a scanning-slit beam profiler, and a fiber spectrometer (200–1100 nm).</p></article>
-        <article class="box"><h3>Microscopy and cryogenics</h3><p>Montana Instruments CryoAdvance with magneto-optic module, Nikon Eclipse Ti2-E microscope, Renishaw inVia Raman microscope, two Newport Integrity 2 VCS optical tables, and enclosures.</p></article>
+        <article class="box"><h3>Microscopy and cryogenics</h3><p>Montana Instruments CryoAdvance with magneto-optic module, Nikon Eclipse Ti2-E microscope, Renishaw inVia Raman microscope, two vibration-isolated optical tables (Newport Integrity 2 VCS), and enclosures.</p></article>
         <article class="box"><h3>Electronics and RF</h3><p>8720ES network analyzer (50 MHz–20 GHz), Siglent SDS1202X-E oscilloscope, SDG1032X and UTG932E generators, Keithley 2182A nanovoltmeter, Signal Recovery 7270 lock-in amplifier, filters, and mounts.</p></article>
         <article class="box"><h3>Teaching kits</h3><p>Michelson interferometer, quantum-cryptography analogy, and quantum-eraser demonstration kits.</p></article>
       </div>
@@ -120,11 +127,13 @@
   <div class="wrap">
     <div>
       <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
-      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA and IonQ. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
-      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated November 2026</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
     </div>
-    <img src="assets/img/logos/fiu-wordmark.jpg" alt="Florida International University" width="188" height="48" loading="lazy">
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
   </div>
 </footer>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
 </body>
 </html>

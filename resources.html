@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.className="js"</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Resources for researchers and students | QTM Lab, FIU</title>
@@ -14,16 +14,20 @@
   <meta property="og:image" content="https://krasnokqtm.com/assets/img/og-qtm-lab.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
   <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
-<body>
+<body class="theme">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap">
     <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
-    <nav aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="research.html">Research</a></li>
@@ -31,6 +35,7 @@
         <li><a href="people.html">People</a></li>
         <li><a href="prof-krasnok.html">Prof. Krasnok</a></li>
         <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html">Playground</a></li>
         <li><a href="news.html">News</a></li>
         <li><a href="openings.html">Join</a></li>
       </ul>
@@ -39,22 +44,25 @@
 </header>
 <main id="main">
   <section class="page-head">
+    <canvas class="hero-field" data-field="lattice" aria-hidden="true"></canvas>
     <div class="wrap split">
       <div>
-      <h1>Useful Links for QTM Research and Training</h1>
-      <p>Material databases, quantum toolkits, simulation and writing tools, and FIU links for students and collaborators.</p>
+      <h1>Useful links for research and training</h1>
+      <p>Material databases, quantum software, simulation and writing tools, and FIU links for students and collaborators.</p>
+      <ul class="jump"><li><a href="#materials-data">Materials</a></li><li><a href="#quantum-tools">Quantum tools</a></li><li><a href="#simulation-code">Simulation</a></li><li><a href="#fiu-resources">FIU links</a></li></ul>
       </div>
-      <figure><picture><source type="image/avif" srcset="assets/img/photos/fiu-green-library-south-entrance-800.avif 800w, assets/img/photos/fiu-green-library-south-entrance-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/photos/fiu-green-library-south-entrance-800.webp" srcset="assets/img/photos/fiu-green-library-south-entrance-800.webp 800w, assets/img/photos/fiu-green-library-south-entrance-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="A tall white library building with the letters FIU near the top, behind palm trees." decoding="async" fetchpriority="high"></picture><figcaption>The Steven and Dorothea Green Library at FIU. Photo: <a href="https://commons.wikimedia.org/wiki/File:FIU_Green_Library_South_Entrance.jpg">Andres Limones Cruz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Wikimedia Commons.</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/photos/fiu-green-library-south-entrance-800.avif 800w, assets/img/photos/fiu-green-library-south-entrance-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/photos/fiu-green-library-south-entrance-800.webp" srcset="assets/img/photos/fiu-green-library-south-entrance-800.webp 800w, assets/img/photos/fiu-green-library-south-entrance-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="A tall white library building with the letters FIU near the top, behind palm trees." decoding="async" fetchpriority="high"></picture><figcaption>Green Library, FIU. Photo: <a href="https://commons.wikimedia.org/wiki/File:FIU_Green_Library_South_Entrance.jpg">Andres Limones Cruz</a>, <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, via Wikimedia Commons.</figcaption></figure>
     </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
   </section>
 
 
-<section aria-labelledby="materials-data" class="section legacy">
+<section aria-labelledby="materials-data" class="section prose">
 <div class="wrap">
 <div class="sec-head">
 
-<h2 id="materials-data">Materials, Optics, and Reference Data</h2>
-<p>Starting points for optical constants, materials properties, atomic data, and literature discovery.</p>
+<h2 id="materials-data">Materials, optics, and reference data</h2>
+
 </div>
 <div class="resource-grid">
 <a class="resource-card" href="https://refractiveindex.info/" rel="noopener" target="_blank"><strong>RefractiveIndex.INFO</strong><span>Optical constants for many materials used in photonics and metamaterials.</span></a>
@@ -67,16 +75,17 @@
 </div>
 </div>
 </section>
-  <section class="section fig-band"><div class="wrap"><div class="fig-row"><figure><picture><source type="image/avif" srcset="assets/img/renders/metalens-800.avif 800w, assets/img/renders/metalens-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/renders/metalens-800.webp" srcset="assets/img/renders/metalens-800.webp 800w, assets/img/renders/metalens-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1000" alt="A metalens: a round array of nanopillars of different diameters on a dark substrate, with green light rays converging to a bright focal point above it." decoding="async" loading="lazy"></picture><figcaption>A metalens made of titanium-dioxide nanopillars.</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/renders/bloch-sphere-800.avif 800w, assets/img/renders/bloch-sphere-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/renders/bloch-sphere-800.webp" srcset="assets/img/renders/bloch-sphere-800.webp 800w, assets/img/renders/bloch-sphere-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1000" alt="A glass sphere with navy axes and rings, labeled |0⟩ at the top, |1⟩ at the bottom, and x and y on the equator; an orange arrow from the center points to the surface, and a trace that turns from blue to orange spirals down from the north pole to the arrow tip." decoding="async" loading="lazy"></picture><figcaption>The Bloch sphere, the standard picture of the state of one qubit.</figcaption></figure></div></div></section>
+  <section class="section fig-band"><div class="wrap"><div class="fig-row"><figure><picture><source type="image/avif" srcset="assets/img/illustrations/metalens-800.avif 800w, assets/img/illustrations/metalens-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/illustrations/metalens-800.webp" srcset="assets/img/illustrations/metalens-800.webp 800w, assets/img/illustrations/metalens-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1000" alt="A metalens: a round array of nanopillars of different diameters on a dark substrate, with green light rays converging to a bright focal point above it." decoding="async" loading="lazy"></picture><figcaption>A metalens made of titanium-dioxide nanopillars.</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/research/quantum-multipolar-scattering-800.avif 800w, assets/img/research/quantum-multipolar-scattering-1600.avif 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem"><img src="assets/img/research/quantum-multipolar-scattering-800.webp" srcset="assets/img/research/quantum-multipolar-scattering-800.webp 800w, assets/img/research/quantum-multipolar-scattering-1600.webp 1600w" sizes="(max-width: 560px) 100vw, (max-width: 860px) 50vw, 24rem" width="1600" height="1536" alt="Multipolar Mie scattering spectrum and directional scattering computed with Python and quantum circuits." decoding="async" loading="lazy"></picture><figcaption>Multipolar scattering computed with Python and quantum circuits.</figcaption></figure></div></div></section>
 
-<section aria-labelledby="quantum-tools" class="section legacy">
+<section aria-labelledby="quantum-tools" class="section prose">
 <div class="wrap">
 <div class="sec-head">
 
-<h2 id="quantum-tools">Quantum Computing and Quantum Simulation</h2>
-<p>Core open-source tools used for teaching, prototyping, and research exploration.</p>
+<h2 id="quantum-tools">Quantum computing and quantum simulation</h2>
+
 </div>
 <div class="resource-grid">
+<a class="resource-card" href="playground.html"><strong>QTM Lab Playground</strong><span>Interactive browser tools from our lab: quantum circuit simulator, Mie scattering calculator, and physics unit converter.</span></a>
 <a class="resource-card" href="https://github.com/AlexKrasnok/quantum-computing-lectures" rel="noopener" target="_blank"><strong>Quantum Computing Lectures</strong><span>Open course with lecture notebooks, assignments, and current Qiskit examples.</span></a>
 <a class="resource-card" href="https://link.springer.com/book/9783032345295" rel="noopener" target="_blank"><strong>Quantum Computing and Sensing for Electrical Engineers</strong><span>Springer page for the hands-on textbook by Aleksandr Krasnok.</span></a>
 <a class="resource-card" href="https://qutip.org/" rel="noopener" target="_blank"><strong>QuTiP</strong><span>Python toolbox for open quantum systems, dynamics, and quantum optics.</span></a>
@@ -88,12 +97,12 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="simulation-code" class="section legacy">
+<section aria-labelledby="simulation-code" class="section prose">
 <div class="wrap">
 <div class="sec-head">
 
-<h2 id="simulation-code">Simulation, Coding, and Reproducibility</h2>
-<p>Tools that support computational electromagnetics, data analysis, writing, and reproducible research.</p>
+<h2 id="simulation-code">Simulation, coding, and reproducible research</h2>
+
 </div>
 <div class="resource-grid">
 <a class="resource-card" href="https://jupyter.org/" rel="noopener" target="_blank"><strong>Jupyter</strong><span>Interactive notebooks for analysis, teaching, and reproducible workflows.</span></a>
@@ -109,23 +118,23 @@
 </div>
 </div>
 </section>
-<section aria-labelledby="fiu-resources" class="section legacy">
+<section aria-labelledby="fiu-resources" class="section prose">
 <div class="wrap">
 <div class="sec-head">
 
-<h2 id="fiu-resources">FIU Academic, Safety, and Career Resources</h2>
-<p>Use official FIU sources for current deadlines, degree rules, student support, safety requirements, and research-compliance guidance.</p>
+<h2 id="fiu-resources">FIU academic, safety, and career resources</h2>
+
 </div>
 <div class="resource-grid">
 <a class="resource-card" href="https://cec.fiu.edu/degrees-programs/graduate/phd-in-electrical-and-computer-engineering/" rel="noopener" target="_blank"><strong>ECE Ph.D. Requirements</strong><span>Official program requirements and milestones.</span></a>
 <a class="resource-card" href="https://gradschool.fiu.edu/students/funding/" rel="noopener" target="_blank"><strong>FIU Graduate Funding</strong><span>Graduate-school funding resources and opportunities.</span></a>
-<a class="resource-card" href="https://isss.fiu.edu/international-students/current-f-1-students/" rel="noopener" target="_blank"><strong>FIU ISSS</strong><span>F-1 and J-1 student immigration guidance from the official FIU office.</span></a>
-<a class="resource-card" href="https://ehs.fiu.edu/" rel="noopener" target="_blank"><strong>FIU EH&amp;S</strong><span>Safety training and environmental health requirements.</span></a>
+<a class="resource-card" href="https://isss.fiu.edu/" rel="noopener" target="_blank"><strong>FIU International Student and Scholar Services</strong><span>F-1 and J-1 student immigration guidance from the official FIU office.</span></a>
+<a class="resource-card" href="https://ehs.fiu.edu/" rel="noopener" target="_blank"><strong>FIU Environmental Health and Safety</strong><span>Safety training and environmental health requirements.</span></a>
 <a class="resource-card" href="https://research.fiu.edu/rcr/requirements/" rel="noopener" target="_blank"><strong>Responsible Conduct of Research</strong><span>RCR training and research-integrity requirements.</span></a>
 <a class="resource-card" href="https://research.fiu.edu/export-controls/faqs/" rel="noopener" target="_blank"><strong>Export Controls FAQ</strong><span>Research-security and export-control starting point.</span></a>
 <a class="resource-card" href="https://research.fiu.edu/disclosure/" rel="noopener" target="_blank"><strong>Technology Disclosure</strong><span>FIU process for potentially patentable discoveries.</span></a>
 <a class="resource-card" href="https://career.fiu.edu/" rel="noopener" target="_blank"><strong>Career and Talent Development</strong><span>Career services, resumes, interviews, and professional preparation.</span></a>
-<a class="resource-card" href="https://dasa.fiu.edu/all-departments/counseling-and-psychological-services/services/" rel="noopener" target="_blank"><strong>CAPS</strong><span>Counseling and psychological services for FIU students.</span></a>
+<a class="resource-card" href="https://dasa.fiu.edu/all-departments/counseling-and-psychological-services/services/" rel="noopener" target="_blank"><strong>Counseling and Psychological Services</strong><span>Confidential mental health and well-being support for FIU students.</span></a>
 <a class="resource-card" href="openings.html#proposal-mentoring"><strong>Student fellowships and research opportunities</strong><span>Current calls, eligibility, deadlines, and proposal mentoring.</span></a></div>
 </div>
 </section>
@@ -135,11 +144,13 @@
   <div class="wrap">
     <div>
       <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
-      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA and IonQ. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
-      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated November 2026</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
     </div>
-    <img src="assets/img/logos/fiu-wordmark.jpg" alt="Florida International University" width="188" height="48" loading="lazy">
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
   </div>
 </footer>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
 </body>
 </html>

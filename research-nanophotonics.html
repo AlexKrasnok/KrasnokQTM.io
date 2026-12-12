@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.className="js"</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Nanophotonics, metasurfaces, metamaterials | QTM Lab, FIU</title>
@@ -14,16 +14,20 @@
   <meta property="og:image" content="https://krasnokqtm.com/assets/img/og/metalens.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
   <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
-<body>
+<body class="theme">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap">
     <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
-    <nav aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="research.html" aria-current="page">Research</a></li>
@@ -31,6 +35,7 @@
         <li><a href="people.html">People</a></li>
         <li><a href="prof-krasnok.html">Prof. Krasnok</a></li>
         <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html">Playground</a></li>
         <li><a href="news.html">News</a></li>
         <li><a href="openings.html">Join</a></li>
       </ul>
@@ -39,59 +44,66 @@
 </header>
 <main id="main">
   <section class="page-head">
+    <canvas class="hero-field" data-field="lattice" aria-hidden="true"></canvas>
     <div class="wrap split">
       <div>
       <h1>Nanophotonics, metasurfaces, and reconfigurable antennas</h1>
       <p>Papers on dielectric nanoantennas, metasurfaces, low-symmetry nanophotonics, polaritons, and reconfigurable structures.</p>
-      <p><a href="publications.html">Full Publications</a></p>
+      <p class="crumb"><a href="research.html">&#8592; All research areas</a> · <a href="publications.html">All publications</a> · <a href="playground-mie.html">Mie scattering calculator</a></p>
       </div>
-      <figure><picture><source type="image/avif" srcset="assets/img/renders/metalens-800.avif 800w, assets/img/renders/metalens-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/renders/metalens-800.webp" srcset="assets/img/renders/metalens-800.webp 800w, assets/img/renders/metalens-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="A metalens: a round array of nanopillars of different diameters on a dark substrate, with green light rays converging to a bright focal point above it." decoding="async" fetchpriority="high"></picture><figcaption>A metalens: pillars narrower than the wavelength delay light by amounts set by their diameter, so the flat array focuses like a curved lens.</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/illustrations/metalens-800.avif 800w, assets/img/illustrations/metalens-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/illustrations/metalens-800.webp" srcset="assets/img/illustrations/metalens-800.webp 800w, assets/img/illustrations/metalens-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="A metalens: a round array of nanopillars of different diameters on a dark substrate, with green light rays converging to a bright focal point above it." decoding="async" fetchpriority="high"></picture><figcaption>A metalens.</figcaption></figure>
     </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
   </section>
   <section class="section fig-band" aria-labelledby="np-covers"><div class="wrap"><h2 id="np-covers">On journal covers</h2><div class="cover-row"><figure><picture><source type="image/avif" srcset="assets/img/covers/cv-2019-acs-photonics-superscattering-400.avif 400w, assets/img/covers/cv-2019-acs-photonics-superscattering-800.avif 800w" sizes="(max-width: 560px) 45vw, 11rem"><img src="assets/img/covers/cv-2019-acs-photonics-superscattering-400.webp" srcset="assets/img/covers/cv-2019-acs-photonics-superscattering-400.webp 400w, assets/img/covers/cv-2019-acs-photonics-superscattering-800.webp 800w" sizes="(max-width: 560px) 45vw, 11rem" width="800" height="1053" alt="Front cover of ACS Photonics, 2019: Nonscattering-to-Superscattering Switch with Phase-Change Materials" decoding="async" loading="lazy"></picture><figcaption>Front cover, <i>ACS Photonics</i>, 2019</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/covers/cv-2019-materials-today-chiral-metamolecules-400.avif 400w, assets/img/covers/cv-2019-materials-today-chiral-metamolecules-800.avif 800w" sizes="(max-width: 560px) 45vw, 11rem"><img src="assets/img/covers/cv-2019-materials-today-chiral-metamolecules-400.webp" srcset="assets/img/covers/cv-2019-materials-today-chiral-metamolecules-400.webp 400w, assets/img/covers/cv-2019-materials-today-chiral-metamolecules-800.webp 800w" sizes="(max-width: 560px) 45vw, 11rem" width="800" height="1053" alt="Inside front cover of Materials Today, 2019: All-Optical Reconfigurable Chiral Meta-Molecules" decoding="async" loading="lazy"></picture><figcaption>Inside front cover, <i>Materials Today</i>, 2019</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/covers/cv-2021-advanced-materials-exciton-emission-400.avif 400w, assets/img/covers/cv-2021-advanced-materials-exciton-emission-800.avif 800w" sizes="(max-width: 560px) 45vw, 11rem"><img src="assets/img/covers/cv-2021-advanced-materials-exciton-emission-400.webp" srcset="assets/img/covers/cv-2021-advanced-materials-exciton-emission-400.webp 400w, assets/img/covers/cv-2021-advanced-materials-exciton-emission-800.webp 800w" sizes="(max-width: 560px) 45vw, 11rem" width="800" height="1053" alt="Inside front cover of Advanced Materials, 2021: Directional Modulation of Exciton Emission Using Single Dielectric Nanospheres" decoding="async" loading="lazy"></picture><figcaption>Inside front cover, <i>Advanced Materials</i>, 2021</figcaption></figure><figure><picture><source type="image/avif" srcset="assets/img/covers/cv-2018-advanced-optical-materials-biosensing-400.avif 400w, assets/img/covers/cv-2018-advanced-optical-materials-biosensing-800.avif 800w" sizes="(max-width: 560px) 45vw, 11rem"><img src="assets/img/covers/cv-2018-advanced-optical-materials-biosensing-400.webp" srcset="assets/img/covers/cv-2018-advanced-optical-materials-biosensing-400.webp 400w, assets/img/covers/cv-2018-advanced-optical-materials-biosensing-800.webp 800w" sizes="(max-width: 560px) 45vw, 11rem" width="800" height="1053" alt="Front cover of Advanced Optical Materials, 2018: Spectroscopy and Biosensing with Optically Resonant Dielectric Nanostructures" decoding="async" loading="lazy"></picture><figcaption>Front cover, <i>Advanced Optical Materials</i>, 2018</figcaption></figure></div><p class="more-link"><a href="publications.html#covers">All journal covers</a></p></div></section>
 
 
 
-<section aria-labelledby="relevant-publications" class="section legacy">
+<section aria-labelledby="relevant-publications" class="section prose">
 <div class="wrap split">
 <div>
 <div class="sec-head">
 
-<h2 id="relevant-publications">Relevant Publications</h2>
+<h2 id="relevant-publications">Relevant publications</h2>
 <p>More papers on the <a href="publications.html">Publications</a> page and <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
 </div>
-<ol class="papers-legacy">
-<li class="publication-item"><strong>I. Torres and A. Krasnok, “From Flat-Optics Concept to Qualified Hardware: Skills Map for the Meta-Optics and Diffractive Optics Workforce,”</strong><span>Optical Engineering 65(10), 102007 (2026).</span><span class="doi"><a href="https://doi.org/10.1117/1.OE.65.10.102007" rel="noopener" target="_blank">doi:10.1117/1.OE.65.10.102007</a></span></li>
-<li class="publication-item"><strong>A. Krasnok, D. G. Baranov, H. Li, M.-A. Miri, F. Monticone, and A. Alù, “Anomalies in Light Scattering,”</strong><span>Advances in Optics and Photonics 11(4), 892-951 (2019).</span><span class="doi"><a href="https://doi.org/10.1364/AOP.11.000892" rel="noopener" target="_blank">doi:10.1364/AOP.11.000892</a></span></li>
-<li class="publication-item"><strong>A. Krasnok and A. Alù, “Low-Symmetry Nanophotonics,”</strong><span>ACS Photonics 9(1), 2-24 (2022).</span><span class="doi"><a href="https://doi.org/10.1021/acsphotonics.1c00968" rel="noopener" target="_blank">doi:10.1021/acsphotonics.1c00968</a></span></li>
-<li class="publication-item"><strong>A. Krasnok and A. Alù, “Active Nanophotonics,”</strong><span>Proceedings of the IEEE 108(5), 628-654 (2020).</span><span class="doi"><a href="https://doi.org/10.1109/JPROC.2020.2985048" rel="noopener" target="_blank">doi:10.1109/JPROC.2020.2985048</a></span></li>
-<li class="publication-item"><strong>Q. Zhang et al. (incl. A. Krasnok), “Interface Nano-Optics with van der Waals Polaritons,”</strong><span>Nature 597(7875), 187-195 (2021).</span><span class="doi"><a href="https://doi.org/10.1038/s41586-021-03581-5" rel="noopener" target="_blank">doi:10.1038/s41586-021-03581-5</a></span></li>
-<li class="publication-item"><strong>G. Hu et al. (incl. A. Krasnok), “Topological Polaritons and Photonic Magic Angles in Twisted α-MoO3 Bilayers,”</strong><span>Nature 582(7811), 209-213 (2020).</span><span class="doi"><a href="https://doi.org/10.1038/s41586-020-2359-9" rel="noopener" target="_blank">doi:10.1038/s41586-020-2359-9</a></span></li>
-<li class="publication-item"><strong>X. Ni, S. Yves, A. Krasnok, and A. Alù, “Topological Metamaterials,”</strong><span>Chemical Reviews 123(12), 7585-7654 (2023).</span><span class="doi"><a href="https://doi.org/10.1021/acs.chemrev.2c00800" rel="noopener" target="_blank">doi:10.1021/acs.chemrev.2c00800</a></span></li>
-<li class="publication-item"><strong>A. Krasnok, M. Tymchenko, and A. Alù, “Nonlinear Metasurfaces: A Paradigm Shift in Nonlinear Optics,”</strong><span>Materials Today 21(1), 8-21 (2018).</span><span class="doi"><a href="https://doi.org/10.1016/j.mattod.2017.06.007" rel="noopener" target="_blank">doi:10.1016/j.mattod.2017.06.007</a></span></li>
-<li class="publication-item"><strong>A. Krasnok, A. E. Miroshnichenko, P. A. Belov, and Y. S. Kivshar, “All-Dielectric Optical Nanoantennas,”</strong><span>Optics Express 20(18), 20599-20604 (2012).</span><span class="doi"><a href="https://doi.org/10.1364/OE.20.020599" rel="noopener" target="_blank">doi:10.1364/OE.20.020599</a></span></li>
+<ol class="papers">
+<li><span class="t"><a href="https://doi.org/10.1117/1.OE.65.10.102007" rel="noopener" target="_blank">From Flat-Optics Concept to Qualified Hardware: Skills Map for the Meta-Optics and Diffractive Optics Workforce</a></span><span class="a">I. Torres and A. Krasnok</span><span class="v"><i>Optical Engineering</i> 65(10), 102007 (2026).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1364/AOP.11.000892" rel="noopener" target="_blank">Anomalies in Light Scattering</a></span><span class="a">A. Krasnok, D. G. Baranov, H. Li, M.-A. Miri, F. Monticone, and A. Alù</span><span class="v"><i>Advances in Optics and Photonics</i> 11(4), 892-951 (2019).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1021/acsphotonics.1c00968" rel="noopener" target="_blank">Low-Symmetry Nanophotonics</a></span><span class="a">A. Krasnok and A. Alù</span><span class="v"><i>ACS Photonics</i> 9(1), 2-24 (2022).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1109/JPROC.2020.2985048" rel="noopener" target="_blank">Active Nanophotonics</a></span><span class="a">A. Krasnok and A. Alù</span><span class="v"><i>Proceedings of the IEEE</i> 108(5), 628-654 (2020).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1038/s41586-021-03581-5" rel="noopener" target="_blank">Interface Nano-Optics with van der Waals Polaritons</a></span><span class="a">Q. Zhang et al. (incl. A. Krasnok)</span><span class="v"><i>Nature</i> 597(7875), 187-195 (2021).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1038/s41586-020-2359-9" rel="noopener" target="_blank">Topological Polaritons and Photonic Magic Angles in Twisted α-MoO3 Bilayers</a></span><span class="a">G. Hu et al. (incl. A. Krasnok)</span><span class="v"><i>Nature</i> 582(7811), 209-213 (2020).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1021/acs.chemrev.2c00800" rel="noopener" target="_blank">Topological Metamaterials</a></span><span class="a">X. Ni, S. Yves, A. Krasnok, and A. Alù</span><span class="v"><i>Chemical Reviews</i> 123(12), 7585-7654 (2023).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1016/j.mattod.2017.06.007" rel="noopener" target="_blank">Nonlinear Metasurfaces: A Paradigm Shift in Nonlinear Optics</a></span><span class="a">A. Krasnok, M. Tymchenko, and A. Alù</span><span class="v"><i>Materials Today</i> 21(1), 8-21 (2018).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1364/OE.20.020599" rel="noopener" target="_blank">All-Dielectric Optical Nanoantennas</a></span><span class="a">A. Krasnok, A. E. Miroshnichenko, P. A. Belov, and Y. S. Kivshar</span><span class="v"><i>Optics Express</i> 20(18), 20599-20604 (2012).</span></li>
 </ol>
 </div>
 <aside class="figure-box">
-<img alt="Illustration of a metasurface of round dielectric disks with a protein molecule on it, under red, yellow, and green beams of light." src="assets/img/research/metasurfaces-project.webp" width="900" height="598" loading="lazy" decoding="async">
-<div class="figure-text">
-<h3>Materials and geometry for light control</h3>
-<p>We study dielectric nanoantennas, polaritonic bilayers, and reconfigurable metasurfaces to control optical resonances, polarization, emission, and near fields.</p>
-</div>
+<figure><picture><source type="image/avif" srcset="assets/img/research/metasurfaces-project.avif"><img alt="Illustration of a metasurface of round dielectric disks with a protein molecule on it, under red, yellow, and green beams of light." src="assets/img/research/metasurfaces-project.webp" width="900" height="598" loading="lazy" decoding="async"></picture><figcaption>Materials and geometry for light control.</figcaption></figure>
 </aside>
 </div>
 </section>
 
+
+  <section class="section" aria-labelledby="other-areas">
+    <div class="wrap">
+      <h2 id="other-areas">Other research areas</h2>
+      <ul class="jump"><li><a href="research.html">All research areas</a></li><li><a href="research-complex-frequency.html">Complex-frequency electrodynamics</a></li><li><a href="research-quantum-control.html">Quantum control</a></li><li><a href="research-circuit-qed.html">Circuit and cavity QED</a></li><li><a href="research-quantum-sensing.html">Quantum sensing</a></li><li><a href="research-computational-electromagnetics.html">Computational electromagnetics</a></li></ul>
+    </div>
+  </section>
 </main>
 <footer>
   <div class="wrap">
     <div>
       <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
-      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA and IonQ. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
-      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated November 2026</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
     </div>
-    <img src="assets/img/logos/fiu-wordmark.jpg" alt="Florida International University" width="188" height="48" loading="lazy">
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
   </div>
 </footer>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head><script>document.documentElement.className="js"</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mie scattering calculator for nanoparticles | QTM Lab, FIU</title>
+  <meta name="description" content="Exact Mie scattering calculator in the browser: spectra, electric and magnetic multipoles, and angular patterns for gold, silver, and silicon spheres.">
+  <link rel="canonical" href="https://krasnokqtm.com/playground-mie.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QTM Lab, Florida International University">
+  <meta property="og:title" content="Mie scattering calculator for nanoparticles | QTM Lab, FIU">
+  <meta property="og:description" content="Exact Mie scattering calculator in the browser: spectra, electric and magnetic multipoles, and angular patterns for gold, silver, and silicon spheres.">
+  <meta property="og:url" content="https://krasnokqtm.com/playground-mie.html">
+  <meta property="og:image" content="https://krasnokqtm.com/assets/img/og/metalens.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
+  <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/playground.css">
+  </head>
+<body class="theme">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="prof-krasnok.html">Prof. Krasnok</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html" aria-current="page">Playground</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="openings.html">Join</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head">
+    <canvas class="hero-field" data-field="interference" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Mie scattering by a sphere</h1>
+      <p>Choose a material, a diameter, and the medium around the particle. The page solves Maxwell's equations for a sphere exactly (Mie theory) and redraws the spectra as you move the sliders.</p>
+      <p><a href="playground.html">All programs in the Playground</a></p>
+    </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
+  </section>
+  <section class="section mie-sec" aria-labelledby="mie-h">
+    <div class="wrap">
+      <h2 id="mie-h" class="visually-hidden">Calculator</h2>
+      <div class="mie" data-mie>
+        <form class="mie-controls" onsubmit="return false" aria-label="Parameters">
+          <fieldset>
+            <legend>Particle</legend>
+            <label for="mie-material">Material</label>
+            <select id="mie-material"></select>
+            <div class="mie-pair" data-custom hidden>
+              <span><label for="mie-n">n</label><input id="mie-n" type="number" step="0.01" min="0.01" value="2.0"></span>
+              <span><label for="mie-k">k</label><input id="mie-k" type="number" step="0.01" min="0" value="0"></span>
+            </div>
+            <label for="mie-d">Diameter (nm)</label>
+            <div class="mie-slide"><input id="mie-d-range" type="range" min="5" max="1000" step="1" value="80" aria-label="Diameter slider"><input id="mie-d" type="number" min="1" max="5000" step="1" value="80"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Surrounding medium</legend>
+            <label for="mie-medium">Medium</label>
+            <select id="mie-medium">
+              <option value="1">Air or vacuum (n = 1.000)</option>
+              <option value="1.333" selected>Water (n = 1.333)</option>
+              <option value="1.45">Silica glass (n = 1.45)</option>
+              <option value="1.5">Polymer or oil (n = 1.50)</option>
+              <option value="custom">Custom index</option>
+            </select>
+            <div data-medium-custom hidden><label for="mie-nm">n of the medium</label><input id="mie-nm" type="number" step="0.01" min="1" value="1.40"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Wavelength</legend>
+            <div class="mie-pair">
+              <span><label for="mie-lmin">From (nm)</label><input id="mie-lmin" type="number" min="150" max="5000" step="10" value="350"></span>
+              <span><label for="mie-lmax">To (nm)</label><input id="mie-lmax" type="number" min="160" max="6000" step="10" value="900"></span>
+            </div>
+            <label for="mie-l">Wavelength for the angular pattern (nm)</label>
+            <div class="mie-slide"><input id="mie-l-range" type="range" min="350" max="900" step="1" value="530" aria-label="Wavelength slider"><input id="mie-l" type="number" step="1" value="530"></div>
+            <p class="mie-hint">Or click or drag on a spectrum.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Units</legend>
+            <label class="mie-radio"><input type="radio" name="mie-unit" id="mie-unit-q" checked> Efficiency, &sigma;/&pi;r&sup2;</label>
+            <label class="mie-radio"><input type="radio" name="mie-unit" id="mie-unit-s"> Cross section, nm&sup2;</label>
+          </fieldset>
+          <fieldset>
+            <legend>Examples</legend>
+            <div class="mie-presets">
+              <button type="button" data-preset="Au,80,1.333,350,900,530">Gold, 80 nm, water</button>
+              <button type="button" data-preset="Ag,60,1.333,300,800,400">Silver, 60 nm, water</button>
+              <button type="button" data-preset="Si,150,1,400,1000,600">Silicon, 150 nm, air</button>
+              <button type="button" data-preset="TiO2,250,1,430,1100,700">TiO&#8322;, 250 nm, air</button>
+            </div>
+          </fieldset>
+        </form>
+        <div class="mie-results">
+          <figure class="mie-fig">
+            <figcaption><b>Cross sections.</b> <span class="key"><i style="--c:#0b4f9c"></i>Scattering</span> <span class="key"><i style="--c:#b6862c"></i>Absorption</span> <span class="key dash"><i style="--c:#0b1f3a"></i>Extinction</span></figcaption>
+            <canvas id="mie-spec" class="mie-canvas" role="img" aria-label="Scattering, absorption, and extinction spectra"></canvas>
+          </figure>
+          <p class="mie-warn" data-warn></p>
+          <figure class="mie-fig">
+            <figcaption><b>Multipole contributions to scattering.</b> <span class="key"><i style="--c:#1f5fbf"></i>Electric dipole</span> <span class="key"><i style="--c:#d9822b"></i>Magnetic dipole</span> <span class="key"><i style="--c:#2e8b57"></i>Electric quadrupole</span> <span class="key"><i style="--c:#7b4fb3"></i>Magnetic quadrupole</span> <span class="key dot"><i style="--c:#8a5a44"></i>Higher orders</span> <span class="key dash"><i style="--c:#0b1f3a"></i>Total</span></figcaption>
+            <canvas id="mie-multi" class="mie-canvas" role="img" aria-label="Multipole contributions to the scattering spectrum"></canvas>
+          </figure>
+          <div class="mie-row">
+            <figure class="mie-fig">
+              <figcaption><b>Angular pattern</b> at the chosen wavelength, divided by its largest value. Light arrives from the left. <span class="key"><i style="--c:#0b4f9c"></i>Plane of the electric field, |S&#8322;|&sup2;</span> <span class="key dash"><i style="--c:#b6862c"></i>Plane of the magnetic field, |S&#8321;|&sup2;</span></figcaption>
+              <canvas id="mie-polar" class="mie-canvas polar" role="img" aria-label="Angular scattering pattern in polar coordinates"></canvas>
+            </figure>
+            <div class="mie-readout">
+              <h3>At the chosen wavelength</h3>
+              <div data-readout></div>
+              <button type="button" class="btn-line" data-csv>Download spectra (CSV)</button>
+            </div>
+          </div>
+          <p class="mie-source" data-source></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="how-h">
+    <div class="wrap">
+      <details class="fold fold-sec"><summary><h2 id="how-h">How the calculation works</h2></summary>
+      <p>A plane wave falls on a uniform sphere of radius <i>r</i>. The sphere has the complex refractive index <i>n</i> + <i>ik</i>, where <i>n</i> sets how much light slows down inside it and <i>k</i> how strongly it absorbs. The medium around the sphere has the index <i>n</i><sub>m</sub> and absorbs no light. Mie theory writes the scattered field as a sum of vector spherical harmonics, the natural wave patterns of a sphere. Each pattern is a multipole, the field of a charge or current distribution with a definite shape: &#8467; = 1 is the dipole and &#8467; = 2 the quadrupole. The weights <i>a</i><sub>&#8467;</sub> belong to the electric multipoles and <i>b</i><sub>&#8467;</sub> to the magnetic ones. Both depend only on the relative index <i>m</i> = (<i>n</i> + <i>ik</i>)/<i>n</i><sub>m</sub> and the size parameter <i>x</i> = 2&pi;<i>n</i><sub>m</sub><i>r</i>/&lambda;, where &lambda; is the wavelength in vacuum.</p>
+      <p>The efficiencies are <i>Q</i><sub>sca</sub> = (2/<i>x</i>&sup2;) &Sigma; (2&#8467; + 1)(|<i>a</i><sub>&#8467;</sub>|&sup2; + |<i>b</i><sub>&#8467;</sub>|&sup2;) and <i>Q</i><sub>ext</sub> = (2/<i>x</i>&sup2;) &Sigma; (2&#8467; + 1) Re(<i>a</i><sub>&#8467;</sub> + <i>b</i><sub>&#8467;</sub>), and <i>Q</i><sub>abs</sub> = <i>Q</i><sub>ext</sub> &minus; <i>Q</i><sub>sca</sub>, with both sums over &#8467; = 1, 2, 3, and so on. An efficiency is a cross section divided by the area of the sphere's shadow, &pi;<i>r</i>&sup2;, so a cross section is the efficiency times &pi;<i>r</i>&sup2;. Each term of the first sum is the share of one multipole in the scattering. The angular pattern comes from the amplitudes <i>S</i><sub>1</sub>(&theta;) and <i>S</i><sub>2</sub>(&theta;) of the same series.</p>
+      <p>The program follows the algorithm of C. F. Bohren and D. R. Huffman, <i>Absorption and Scattering of Light by Small Particles</i> (Wiley, 1983). It computes one helper function, the logarithmic derivative of the Riccati&ndash;Bessel function, from high orders down to low ones, which keeps the numbers accurate for large spheres. The sum stops after <i>x</i> + 4<i>x</i><sup>1/3</sup> + 2 terms. On test cases from dielectric to metallic spheres, the efficiencies agree to eight significant digits with miepython, an open-source Python package. The optical constants of bulk materials come from the refractiveindex.info database. In metal particles smaller than about 10 nm these constants change, so the results there are only approximate.</p></details>
+</div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
+    </div>
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
+  </div>
+</footer>
+<script src="assets/js/mie-materials.js" defer></script>
+<script src="assets/js/mie-core.js" defer></script>
+<script src="assets/js/mie-ui.js" defer></script>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head><script>document.documentElement.className="js"</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quantum circuit simulator with noise | QTM Lab, FIU</title>
+  <meta name="description" content="Drag and drop quantum gates onto up to five qubits and see Bloch spheres and outcome probabilities, with and without noise, in the browser.">
+  <link rel="canonical" href="https://krasnokqtm.com/playground-circuit.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="QTM Lab, Florida International University">
+  <meta property="og:title" content="Quantum circuit simulator with noise | QTM Lab, FIU">
+  <meta property="og:description" content="Drag and drop quantum gates onto up to five qubits and see Bloch spheres and outcome probabilities, with and without noise, in the browser.">
+  <meta property="og:url" content="https://krasnokqtm.com/playground-circuit.html">
+  <meta property="og:image" content="https://krasnokqtm.com/assets/img/og/bloch-sphere.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
+  <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/playground.css">
+  </head>
+<body class="theme">
+<a class="skip" href="#main">Skip to content</a>
+<header class="masthead">
+  <div class="wrap">
+    <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="people.html">People</a></li>
+        <li><a href="prof-krasnok.html">Prof. Krasnok</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html" aria-current="page">Playground</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="openings.html">Join</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="page-head">
+    <canvas class="hero-field" data-field="interference" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h1>Quantum circuit simulator</h1>
+      <p>Build a small quantum circuit by dragging gates onto the qubit wires, and see what each gate does to the qubits. Every qubit starts in the state |0&#10217;. The page computes the full quantum state exactly after every step.</p>
+      <p><a href="playground.html">All programs in the Playground</a></p>
+    </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
+  </section>
+  <section class="section qc-sec" aria-labelledby="qc-h">
+    <div class="wrap">
+      <h2 id="qc-h" class="visually-hidden">Simulator</h2>
+      <div class="qc" data-circuit>
+        <div class="qc-top">
+          <div class="qc-palette" data-palette role="group" aria-label="Gates. Drag a gate onto a wire, or select it and then click a place on the circuit.">
+            <button type="button" class="qc-tile qc-h" data-gate="H" aria-pressed="false" title="Hadamard">H</button><button type="button" class="qc-tile qc-x" data-gate="X" aria-pressed="false" title="Pauli X (NOT)">X</button><button type="button" class="qc-tile qc-y" data-gate="Y" aria-pressed="false" title="Pauli Y">Y</button><button type="button" class="qc-tile qc-z" data-gate="Z" aria-pressed="false" title="Pauli Z">Z</button><button type="button" class="qc-tile qc-s" data-gate="S" aria-pressed="false" title="S, a quarter turn about z">S</button><button type="button" class="qc-tile qc-t" data-gate="T" aria-pressed="false" title="T, an eighth turn about z">T</button><button type="button" class="qc-tile qc-rx" data-gate="RX" aria-pressed="false" title="Rotation about x">R<sub>x</sub></button><button type="button" class="qc-tile qc-ry" data-gate="RY" aria-pressed="false" title="Rotation about y">R<sub>y</sub></button><button type="button" class="qc-tile qc-rz" data-gate="RZ" aria-pressed="false" title="Rotation about z">R<sub>z</sub></button><button type="button" class="qc-tile qc-cx" data-gate="CX" aria-pressed="false" title="Controlled NOT">CNOT</button><button type="button" class="qc-tile qc-cz" data-gate="CZ" aria-pressed="false" title="Controlled Z">CZ</button><button type="button" class="qc-tile qc-sw" data-gate="SW" aria-pressed="false" title="Swap two qubits">SWAP</button><button type="button" class="qc-tile qc-m" data-gate="M" aria-pressed="false" title="Measurement">M</button>
+          </div>
+          <div class="qc-opts">
+            <label>Qubits <select data-nq><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option></select></label>
+            <button type="button" class="btn-line" data-clear>Clear</button>
+          </div>
+        </div>
+        <div class="qc-presets" data-presets><span>Examples:</span>
+          <button type="button" data-preset="plus">Superposition</button>
+          <button type="button" data-preset="interf">Interference</button>
+          <button type="button" data-preset="rabi">Rotation in small steps</button>
+          <button type="button" data-preset="bell">Bell state</button>
+          <button type="button" data-preset="bellm">Bell state, one qubit measured</button>
+          <button type="button" data-preset="ghz">Three-qubit GHZ state</button>
+        </div>
+        <div class="qc-board"><div class="qc-grid" data-grid></div></div>
+        <p class="qc-hint">Drag a placed gate to move it, or drag it off the circuit to remove it. Click a gate to change its angle or remove it. Drag the lower end of a two-qubit gate to another wire.</p>
+        <div class="qc-step">
+          <button type="button" class="btn-line" data-play aria-pressed="false">Play step by step</button>
+          <label for="qc-step">Show the state</label>
+          <input id="qc-step" type="range" min="0" max="2" step="1" value="2" data-step>
+          <output data-step-out>after the last step</output>
+        </div>
+        <p class="qc-ket" data-ket aria-live="polite"></p>
+        <div class="qc-out">
+          <figure class="qc-fig">
+            <figcaption>Bloch sphere of each qubit.</figcaption>
+            <div class="qc-spheres" data-spheres></div>
+          </figure>
+          <figure class="qc-fig">
+            <figcaption>Outcome probabilities; the left digit is q0, and gold lines mark sampled runs.</figcaption>
+            <div class="qc-hist" data-hist></div>
+            <div class="qc-run"><label>Repetitions <select data-shots><option>10</option><option>100</option><option selected>1024</option><option>10000</option></select></label> <button type="button" class="btn-line" data-run>Measure</button></div>
+          </figure>
+        </div>
+        <div class="qc-noise">
+          <label class="qc-switch"><input type="checkbox" data-noise> Add noise</label>
+          <div class="qc-pars" data-noise-panel hidden>
+            <label>Error per one-qubit gate <output></output><input type="range" min="0" max="10" step="0.5" value="1" data-par="p1"></label>
+            <label>Error per qubit of a two-qubit gate <output></output><input type="range" min="0" max="10" step="0.5" value="3" data-par="p2"></label>
+            <label>Energy loss per step <output></output><input type="range" min="0" max="10" step="0.5" value="2" data-par="gamma"></label>
+            <label>Dephasing per step <output></output><input type="range" min="0" max="10" step="0.5" value="2" data-par="lambda"></label>
+            <label>Readout error <output></output><input type="range" min="0" max="10" step="0.5" value="2" data-par="ro"></label>
+          </div>
+        </div>
+        <div class="qc-pop" data-pop hidden role="dialog" aria-label="Gate settings"></div>
+        <p class="visually-hidden" data-live aria-live="polite"></p>
+      </div>
+    </div>
+  </section>
+  <section class="section" aria-labelledby="qc-how">
+    <div class="wrap">
+      <details class="fold fold-sec"><summary><h2 id="qc-how">What the gates do</h2></summary>
+      <p>A qubit is a two-level quantum system. Its state can be |0&#10217;, |1&#10217;, or a superposition of both, and a point on the Bloch sphere shows that state. A gate is a short, controlled operation on one or two qubits. X swaps |0&#10217; and |1&#10217;, like the NOT gate of an ordinary computer. H, the Hadamard gate, turns |0&#10217; into an equal superposition of |0&#10217; and |1&#10217;. Z, S, and T turn the state about the vertical axis by half, a quarter, and an eighth of a full turn. They change only the phase. The bar chart cannot show the phase, but an H gate placed after them can turn it into a change of the probabilities. R<sub>x</sub>, R<sub>y</sub>, and R<sub>z</sub> turn the state about the x, y, or z axis of the sphere by any angle you choose.</p>
+      <p>The controlled NOT gate (CNOT) flips its target qubit (&#8853;) only when its control qubit (&#9679;) is |1&#10217;. After H and CNOT, two qubits form a Bell state. Each qubit alone gives 0 or 1 at random, yet the two results always agree. Such qubits are entangled, and their Bloch arrows shrink to zero, because neither qubit has a state of its own. The controlled Z gate (CZ) flips the sign of |11&#10217;. SWAP exchanges the states of two qubits. M measures a qubit. A measurement keeps the probabilities of 0 and 1 but destroys the superposition, and the arrow falls onto the vertical axis.</p>
+      </details>
+<details class="fold fold-sec"><summary><h2>How the noise works</h2></summary>
+      <p>Real qubits are never perfect. With noise switched on, each gate has a small chance of a random error, in which an X, Y, or Z gate hits the qubit. At every step each qubit can also lose energy and drop from |1&#10217; to |0&#10217;. A superconducting qubit does so over its relaxation time <i>T</i><sub>1</sub> (the slider for energy loss). Each qubit can also lose its phase, as a real qubit does over its dephasing time <i>T</i><sub>2</sub>. Dephasing scrambles the phase between |0&#10217; and |1&#10217; without any loss of energy. The readout error is the chance that the detector reports the wrong bit. Watch the Bell state as you raise the noise: the bars for 01 and 10 grow, and the state becomes mixed, a random blend of states, not one definite state.</p>
+      <p>The simulator stores the density matrix of up to five qubits, a 32 &times; 32 table of complex numbers that describes the state even when noise has mixed it. It updates the table after every gate and every noise step, entirely in your browser. The three kinds of noise are the standard depolarizing, amplitude-damping, and phase-damping channels described by M. A. Nielsen and I. L. Chuang, <i>Quantum Computation and Quantum Information</i> (Cambridge University Press, 2010).</p></details>
+</div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
+    </div>
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
+  </div>
+</footer>
+<script src="assets/js/circuit.js" defer></script>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
+</body>
+</html>

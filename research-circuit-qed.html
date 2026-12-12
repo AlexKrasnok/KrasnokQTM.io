@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><script>document.documentElement.className="js"</script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Circuit QED and superconducting qubits | QTM Lab, FIU</title>
@@ -14,16 +14,20 @@
   <meta property="og:image" content="https://krasnokqtm.com/assets/img/og/dilution-refrigerator.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/img/favicon.png">
+  <link rel="apple-touch-icon" href="assets/img/favicon.png">
+  <meta name="theme-color" content="#081e3f">
   <link rel="preload" href="assets/fonts/noto-sans-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/eb-garamond-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
 </head>
-<body>
+<body class="theme">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="wrap">
     <a class="wordmark" href="index.html"><b>QTM Lab</b><span class="pz" aria-hidden="true">×○</span><span>Quantum Technologies and Metamaterials, FIU</span></a>
-    <nav aria-label="Main">
+    <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="nav-bars" aria-hidden="true"></span><span>Menu</span></button>
+    <nav id="site-nav" aria-label="Main">
       <ul>
         <li><a href="index.html">Home</a></li>
         <li><a href="research.html" aria-current="page">Research</a></li>
@@ -31,6 +35,7 @@
         <li><a href="people.html">People</a></li>
         <li><a href="prof-krasnok.html">Prof. Krasnok</a></li>
         <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="playground.html">Playground</a></li>
         <li><a href="news.html">News</a></li>
         <li><a href="openings.html">Join</a></li>
       </ul>
@@ -39,57 +44,65 @@
 </header>
 <main id="main">
   <section class="page-head">
+    <canvas class="hero-field" data-field="wavepacket" aria-hidden="true"></canvas>
     <div class="wrap split">
       <div>
       <h1>Circuit/cavity QED and photonic interfaces</h1>
-      <p>Papers on superconducting microwave cavities, Fano-qubits, high-Q resonators, and cryogenic interfaces for quantum hardware.</p>
-      <p><a href="publications.html">Full Publications</a></p>
+      <p>Papers on circuit and cavity quantum electrodynamics (QED): superconducting cavities, Fano qubits, high-Q resonators, and cryogenic interfaces.</p>
+      <p class="crumb"><a href="research.html">&#8592; All research areas</a> · <a href="publications.html">All publications</a> · <a href="playground-circuit.html">Quantum circuit simulator</a></p>
       </div>
-      <figure><picture><source type="image/avif" srcset="assets/img/renders/dilution-refrigerator-800.avif 800w, assets/img/renders/dilution-refrigerator-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/renders/dilution-refrigerator-800.webp" srcset="assets/img/renders/dilution-refrigerator-800.webp 800w, assets/img/renders/dilution-refrigerator-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="The gold-plated stages of a dilution refrigerator with coaxial lines, attenuators, and a copper sample box at the bottom." decoding="async" fetchpriority="high"></picture><figcaption>The cold stages of a dilution refrigerator: coaxial lines carry signals down to a sample box at about 10 millikelvin, where qubits and resonators are measured.</figcaption></figure>
+      <figure><picture><source type="image/avif" srcset="assets/img/illustrations/dilution-refrigerator-800.avif 800w, assets/img/illustrations/dilution-refrigerator-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/illustrations/dilution-refrigerator-800.webp" srcset="assets/img/illustrations/dilution-refrigerator-800.webp 800w, assets/img/illustrations/dilution-refrigerator-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="The gold-plated stages of a dilution refrigerator with coaxial lines, attenuators, and a copper sample box at the bottom." decoding="async" fetchpriority="high"></picture><figcaption>Cold stages of a dilution refrigerator.</figcaption></figure>
     </div>
+    <div class="wrap head-foot"><button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">Pause animation</button></div>
   </section>
-  <section class="section fig-band"><div class="wrap"><figure class="fig-wide"><picture><source type="image/avif" srcset="assets/img/renders/quantum-link-chip-wide-1200.avif 1200w, assets/img/renders/quantum-link-chip-wide-2400.avif 2400w" sizes="(max-width: 1200px) 100vw, 72rem"><img src="assets/img/renders/quantum-link-chip-wide-1200.webp" srcset="assets/img/renders/quantum-link-chip-wide-1200.webp 1200w, assets/img/renders/quantum-link-chip-wide-2400.webp 2400w" sizes="(max-width: 1200px) 100vw, 72rem" width="2400" height="914" alt="A superconducting chip with two cross-shaped qubits joined by a long microwave line, each with a meandering readout resonator; a glowing microwave pulse runs along the line between them, and wire bonds line the chip edges." decoding="async" loading="lazy"></picture><figcaption>Two superconducting qubits on one chip, joined by a microwave line. Each qubit (a cross) has its own readout resonator (a meander), and the glowing trace is a shaped pulse between them.</figcaption></figure></div></section>
+  <section class="section fig-band"><div class="wrap"><figure class="fig-wide"><picture><source type="image/avif" srcset="assets/img/illustrations/quantum-link-chip-wide-1200.avif 1200w, assets/img/illustrations/quantum-link-chip-wide-2400.avif 2400w" sizes="(max-width: 1200px) 100vw, 72rem"><img src="assets/img/illustrations/quantum-link-chip-wide-1200.webp" srcset="assets/img/illustrations/quantum-link-chip-wide-1200.webp 1200w, assets/img/illustrations/quantum-link-chip-wide-2400.webp 2400w" sizes="(max-width: 1200px) 100vw, 72rem" width="2400" height="914" alt="A superconducting chip with two cross-shaped qubits joined by a long microwave line, each with a meandering readout resonator; a glowing microwave pulse runs along the line between them, and wire bonds line the chip edges." decoding="async" loading="lazy"></picture><figcaption>Two qubits sharing a microwave line.</figcaption></figure></div></section>
 
 
 
-<section aria-labelledby="relevant-publications" class="section legacy">
+<section aria-labelledby="relevant-publications" class="section prose">
 <div class="wrap split">
 <div>
 <div class="sec-head">
 
-<h2 id="relevant-publications">Relevant Publications</h2>
+<h2 id="relevant-publications">Relevant publications</h2>
 <p>More papers on the <a href="publications.html">Publications</a> page and <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
 </div>
-<ol class="papers-legacy"><li class="publication-item"><strong>D. Trivedi, A. Bhowmik, L. Niaz, and A. Krasnok, “Reflection-Zero Waveforms for Selective Loading in Shared-Line Superconducting Qubit Circuits,”</strong><span><i>Advanced Quantum Technologies</i> 9(9), e70441 (2026). Selected for a cover feature.</span><span class="doi"><a href="https://doi.org/10.1002/qute.70441" rel="noopener" target="_blank">doi:10.1002/qute.70441</a></span></li>
-<li class="publication-item"><strong>A. Krasnok, “Metamaterials in Superconducting and Cryogenic Quantum Technologies,”</strong><span>Applied Physics Reviews 13, 021311 (2026).</span><span class="doi"><a href="https://doi.org/10.1063/5.0282013" rel="noopener" target="_blank">doi:10.1063/5.0282013</a></span></li>
-<li class="publication-item"><strong>A. Krasnok, P. Dhakal, A. Fedorov, P. Frigola, M. Kelly, and S. Kutsaev, “Superconducting Microwave Cavities and Qubits for Quantum Information Systems,”</strong><span>Applied Physics Reviews 11(1), 011302 (2024).</span><span class="doi"><a href="https://doi.org/10.1063/5.0155213" rel="noopener" target="_blank">doi:10.1063/5.0155213</a></span></li>
-<li class="publication-item"><strong>I. Torres and A. Krasnok, “A cryogenic dielectric antenna for wireless sensing and interfacing outside the 10 K environment,”</strong><span>Cryogenics 155, 104286 (2026).</span><span class="doi"><a href="https://doi.org/10.1016/j.cryogenics.2026.104286" rel="noopener" target="_blank">doi:10.1016/j.cryogenics.2026.104286</a></span></li>
-<li class="publication-item"><strong>S. V. Kutsaev et al. (incl. A. Krasnok), “Enhancing the Q-Factor of a Practical Qubit Niobium Three-Dimensional λ/4-Resonator Through Surface Treatment,”</strong><span>IEEE Transactions on Applied Superconductivity 34(2), 1700909 (2024).</span><span class="doi"><a href="https://doi.org/10.1109/TASC.2024.3354948" rel="noopener" target="_blank">doi:10.1109/TASC.2024.3354948</a></span></li>
-<li class="publication-item"><strong>D. Trivedi, L. Belostotski, A. Madanayake, and A. Krasnok, “Fano-Qubits for Quantum Devices with Enhanced Isolation and Bandwidth,”</strong><span>Applied Physics Letters 122, 264003 (2023).</span><span class="doi"><a href="https://doi.org/10.1063/5.0151047" rel="noopener" target="_blank">doi:10.1063/5.0151047</a></span></li>
-<li class="publication-item"><strong>I. Torres and A. Krasnok, “Cryogenic Dielectric Mie Resonators for Quantum Applications,”</strong><span>Proc. SPIE 13379, 133790H (2025).</span><span class="doi"><a href="https://doi.org/10.1117/12.3052180" rel="noopener" target="_blank">doi:10.1117/12.3052180</a></span></li>
-<li class="publication-item"><strong>A. Pronikov, A. Krasnok, S. Romanenko, A. Smirnov, and V. Yakovlev, “Ferrite-Free Circulator for Precise Measurements of SRF Cavities with High Q-Factor,”</strong><span>NAPAC 2022, WEPA49.</span><span class="doi"><a href="https://doi.org/10.18429/JACoW-NAPAC2022-WEPA49" rel="noopener" target="_blank">doi:10.18429/JACoW-NAPAC2022-WEPA49</a></span></li>
+<ol class="papers">
+<li><span class="t"><a href="https://doi.org/10.1002/qute.70441" rel="noopener" target="_blank">Reflection-Zero Waveforms for Selective Loading in Shared-Line Superconducting Qubit Circuits</a></span><span class="a">D. Trivedi, A. Bhowmik, L. Niaz, and A. Krasnok</span><span class="v"><i>Advanced Quantum Technologies</i> 9(9), e70441 (2026).</span><span class="v note">Selected for a cover feature</span></li>
+<li><span class="t"><a href="https://doi.org/10.1063/5.0282013" rel="noopener" target="_blank">Metamaterials in Superconducting and Cryogenic Quantum Technologies</a></span><span class="a">A. Krasnok</span><span class="v"><i>Applied Physics Reviews</i> 13, 021311 (2026).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1063/5.0155213" rel="noopener" target="_blank">Superconducting Microwave Cavities and Qubits for Quantum Information Systems</a></span><span class="a">A. Krasnok, P. Dhakal, A. Fedorov, P. Frigola, M. Kelly, and S. Kutsaev</span><span class="v"><i>Applied Physics Reviews</i> 11(1), 011302 (2024).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1016/j.cryogenics.2026.104286" rel="noopener" target="_blank">A cryogenic dielectric antenna for wireless sensing and interfacing outside the 10 K environment</a></span><span class="a">I. Torres and A. Krasnok</span><span class="v"><i>Cryogenics</i> 155, 104286 (2026).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1109/TASC.2024.3354948" rel="noopener" target="_blank">Enhancing the Q-Factor of a Practical Qubit Niobium Three-Dimensional λ/4-Resonator Through Surface Treatment</a></span><span class="a">S. V. Kutsaev et al. (incl. A. Krasnok)</span><span class="v"><i>IEEE Transactions on Applied Superconductivity</i> 34(2), 1700909 (2024).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1063/5.0151047" rel="noopener" target="_blank">Fano-Qubits for Quantum Devices with Enhanced Isolation and Bandwidth</a></span><span class="a">D. Trivedi, L. Belostotski, A. Madanayake, and A. Krasnok</span><span class="v"><i>Applied Physics Letters</i> 122, 264003 (2023).</span></li>
+<li><span class="t"><a href="https://doi.org/10.1117/12.3052180" rel="noopener" target="_blank">Cryogenic Dielectric Mie Resonators for Quantum Applications</a></span><span class="a">I. Torres and A. Krasnok</span><span class="v"><i>Proc. SPIE</i> 13379, 133790H (2025).</span></li>
+<li><span class="t"><a href="https://doi.org/10.18429/JACoW-NAPAC2022-WEPA49" rel="noopener" target="_blank">Ferrite-Free Circulator for Precise Measurements of SRF Cavities with High Q-Factor</a></span><span class="a">A. Pronikov, A. Krasnok, S. Romanenko, A. Smirnov, and V. Yakovlev</span><span class="v"><i>NAPAC</i> 2022, WEPA49.</span></li>
 </ol>
 </div>
 <aside class="figure-box">
-<img alt="Optical table with mirror mounts on posts and a Thorlabs translation stage." src="assets/img/research/metamaterials-illustration.webp" width="599" height="398" loading="lazy" decoding="async">
-<div class="figure-text">
-<h3>Superconducting and cryogenic interfaces</h3>
-<p>Our work spans cavity losses, qubit coupling, Fano interference, and dielectric resonators that communicate across cryogenic temperature stages.</p>
-</div>
+<figure><picture><source type="image/avif" srcset="assets/img/photos/nist-superconducting-chip-800.avif 800w, assets/img/photos/nist-superconducting-chip-1600.avif 1600w" sizes="(max-width: 860px) 100vw, 30rem"><img src="assets/img/photos/nist-superconducting-chip-800.webp" srcset="assets/img/photos/nist-superconducting-chip-800.webp 800w, assets/img/photos/nist-superconducting-chip-1600.webp 1600w" sizes="(max-width: 860px) 100vw, 30rem" width="1600" height="1000" alt="Superconducting detector circuit chip fabricated at NIST." decoding="async" loading="lazy"></picture><figcaption>Superconducting circuit chip for cryogenic measurements. Photo: <a href="https://commons.wikimedia.org/wiki/File:BICEP_Telescope_Camera_Superconducting_Circuit_Chip_(13586387733).jpg">NIST</a>, public domain.</figcaption></figure>
 </aside>
 </div>
 </section>
 
+
+  <section class="section" aria-labelledby="other-areas">
+    <div class="wrap">
+      <h2 id="other-areas">Other research areas</h2>
+      <ul class="jump"><li><a href="research.html">All research areas</a></li><li><a href="research-complex-frequency.html">Complex-frequency electrodynamics</a></li><li><a href="research-quantum-control.html">Quantum control</a></li><li><a href="research-nanophotonics.html">Nanophotonics and metasurfaces</a></li><li><a href="research-quantum-sensing.html">Quantum sensing</a></li><li><a href="research-computational-electromagnetics.html">Computational electromagnetics</a></li></ul>
+    </div>
+  </section>
 </main>
 <footer>
   <div class="wrap">
     <div>
       <p><b>Quantum Technologies and Metamaterials Lab (QTM Lab)</b>, Department of Electrical and Computer Engineering, Florida International University, 10555 W Flagler Street, Engineering Center, Miami, FL 33174. Email <a href="mailto:akrasnok@fiu.edu">akrasnok@fiu.edu</a>.</p>
-      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA and IonQ. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
-      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated November 2026</p>
+      <p>Supported by NSF, DOE, AFOSR, ONR, and the Intelligence Community Postdoctoral Research Fellowship Program, with computing from NVIDIA, IonQ, and IBM Quantum. Part of the <a href="quantum-fiu.html">FIU Quantum Initiative</a>.</p>
+      <p><a href="prof-krasnok.html">Prof. Krasnok</a> · <a href="quantum-fiu.html">Quantum at FIU</a> · <a href="facilities.html">Facilities</a> · <a href="resources.html">Resources</a> · <a href="playground.html">Playground</a> · <a href="https://scholar.google.com/citations?user=VoBBVAYAAAAJ">Google Scholar</a> · <a href="https://orcid.org/0000-0001-7419-781X">ORCID</a> · <a href="https://www.youtube.com/@QTMKrasnok">YouTube</a> · <a href="https://github.com/AlexKrasnok/quantum-computing-lectures">Lecture course on GitHub</a> · Updated December 2026</p>
     </div>
-    <img src="assets/img/logos/fiu-wordmark.jpg" alt="Florida International University" width="188" height="48" loading="lazy">
+    <picture><source type="image/avif" srcset="assets/img/logos/fiu-wordmark.avif"><img src="assets/img/logos/fiu-wordmark.webp" alt="Florida International University" width="188" height="48" loading="lazy" decoding="async"></picture>
   </div>
 </footer>
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/theme.js" defer></script>
 </body>
 </html>
