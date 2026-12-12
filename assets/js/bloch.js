@@ -7,7 +7,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saved = null;
   try { saved = sessionStorage.getItem("qtm-motion"); } catch (e) {}
-  var initialOff = saved ? saved === "off" : reduce;
+  var initialOff = reduce;
 
   var az0 = 38 * Math.PI / 180, el0 = 23 * Math.PI / 180;
   var az = az0, el = el0;

@@ -30,8 +30,6 @@
 .hero-fig figcaption { text-align: center; font-size: .85rem; color: var(--ink-2); margin-top: .4rem; font-style: italic; }
 .hero-foot { position: relative; display: flex; justify-content: flex-start; align-items: center; gap: 1rem; padding: .6rem 0 1.1rem; flex-wrap: wrap; }
 .field-note { margin: 0; font-size: .8rem; color: var(--ink-2); text-shadow: 0 0 8px #f7fafd; }
-.motion-toggle { font: inherit; font-size: .8rem; color: var(--ink); background: rgba(255, 255, 255, .9); border: 1px solid var(--rule); border-radius: 999px; padding: .3rem .9rem; cursor: pointer; transition: background .2s, border-color .2s; }
-.motion-toggle:hover { border-color: var(--ink); background: #fff; }
 
 .sec { padding: 3.6rem 0 1rem; }
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 1.4rem; }

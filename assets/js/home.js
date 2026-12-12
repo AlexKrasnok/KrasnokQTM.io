@@ -3,7 +3,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var savedMotion = null;
   try { savedMotion = sessionStorage.getItem("qtm-motion"); } catch (e) {}
-  var motionOn = savedMotion ? savedMotion === "on" : !reduce;
+  var motionOn = !reduce;
   if (!motionOn) doc.classList.add("motion-off");
   var listeners = [];
   function onMotion(fn) { listeners.push(fn); }
@@ -64,17 +64,6 @@
     }, { threshold: 0.6 });
     ob.observe(el);
   });
-
-  var toggle = document.querySelector("[data-motion-toggle]");
-  if (toggle) {
-    var label = function () {
-      toggle.textContent = motionOn ? "Pause animation" : "Play animation";
-      toggle.setAttribute("aria-pressed", motionOn ? "false" : "true");
-    };
-    toggle.addEventListener("click", function () { setMotion(!motionOn); label(); });
-    if (!motionOn) window.dispatchEvent(new CustomEvent("qtm:motion", { detail: { on: false } }));
-    label();
-  }
 
   var cf = document.querySelector("[data-coverflow]");
   if (cf) {
@@ -155,7 +144,7 @@
     btnNext.addEventListener("click", function () { show(index + 1, true); schedule(); });
     btnPrev.addEventListener("click", function () { show(index - 1, true); schedule(); });
     btnPause.addEventListener("click", function () {
-      if (!motionOn) { userPaused = false; setMotion(true); if (toggle) { toggle.textContent = "Pause animation"; toggle.setAttribute("aria-pressed", "false"); } }
+      if (!motionOn) { userPaused = false; setMotion(true); }
       else userPaused = !userPaused;
       setPauseLabel(); schedule();
     });

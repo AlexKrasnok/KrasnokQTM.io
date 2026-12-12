@@ -3,7 +3,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var savedMotion = null;
   try { savedMotion = sessionStorage.getItem("qtm-motion"); } catch (e) {}
-  var motionOn = savedMotion ? savedMotion === "on" : !reduce;
+  var motionOn = !reduce;
   if (!motionOn) doc.classList.add("motion-off");
   var listeners = [];
 
@@ -85,23 +85,6 @@
     });
     ob.observe(el);
   });
-
-  var toggle = document.querySelector("[data-motion-toggle]");
-  if (toggle) {
-    var label = function () {
-      toggle.textContent = motionOn ? "Pause animation" : "Play animation";
-      toggle.setAttribute("aria-pressed", motionOn ? "false" : "true");
-    };
-    toggle.addEventListener("click", function () {
-      motionOn = !motionOn;
-      try { sessionStorage.setItem("qtm-motion", motionOn ? "on" : "off"); } catch (e) {}
-      doc.classList.toggle("motion-off", !motionOn);
-      listeners.forEach(function (fn) { fn(motionOn); });
-      window.dispatchEvent(new CustomEvent("qtm:motion", { detail: { on: motionOn } }));
-      label();
-    });
-    label();
-  }
 
   var newsFirst = document.getElementById("news-2026");
   var stories = [].slice.call(document.querySelectorAll("main article.story"));

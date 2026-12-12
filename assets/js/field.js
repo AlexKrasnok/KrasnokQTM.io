@@ -6,7 +6,7 @@
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var saved = null;
   try { saved = sessionStorage.getItem("qtm-motion"); } catch (e) {}
-  var motionOn = saved ? saved === "on" : !reduce;
+  var motionOn = !reduce;
 
   var motifMap = { "pole-zero": 0, "wavepacket": 1, "lattice": 2, "interference": 3 };
   var motif = canvas.getAttribute("data-field") || "pole-zero";
